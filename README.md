@@ -2,7 +2,9 @@
 
 An empathetic, privacy-first Early Warning System for academic risk management without stigmatization.
 
-**Universidad de La Frontera · October 2026**
+**Universidad de La Frontera · December 2026**
+
+**Links:** [Figma file](https://www.figma.com/design/YpZ6V9DTizmdQKXiYsQVcw) · [Navigable prototype](https://www.figma.com/proto/YpZ6V9DTizmdQKXiYsQVcw?node-id=64-100&starting-point-node-id=64%3A100) · [HD interfaces (PDF)](files/mockups/CIMA_HD_interfaces.pdf)
 
 ---
 
@@ -28,6 +30,11 @@ An empathetic, privacy-first Early Warning System for academic risk management w
   - [6.4. Explored and Discarded Ideas](#64-explored-and-discarded-ideas)
   - [6.5. Next Iteration](#65-next-iteration)
 - [7. Layer: Surface](#7-layer-surface)
+  - [7.1. Interface Evolution](#71-interface-evolution)
+  - [7.2. Visual System](#72-visual-system)
+  - [7.3. High-Fidelity Interfaces](#73-high-fidelity-interfaces)
+  - [7.4. Confirmations and Feedback](#74-confirmations-and-feedback)
+  - [7.5. Navigable Prototype](#75-navigable-prototype)
 - [8. AI Usage Log](#8-ai-usage-log)
 
 > The artifacts above follow the five layers of Jesse James Garrett's
@@ -66,7 +73,7 @@ Each persona was developed to map the needs of our three core stakeholders, ensu
 [![UX Persona - Claudio Novarro](files/ux_persons/claudio_novarro.png)](files/ux_persons/claudio_novarro.pdf)
 
 #### José Pérez — First-Year Student
-* **Goal:** Track grades while privately obtaining academic help.
+* **Goal:** Pass his initial math and science subjects while privately getting help when he needs it.
 * **Needs:** A non-judgmental portal to request discreet tutoring.
 [![UX Persona - José Pérez](files/ux_persons/jose_perez.png)](files/ux_persons/jose_perez.pdf)
 
@@ -89,13 +96,16 @@ To maintain architectural consistency, traceability, and prevent functional over
 
 **Included Flows:**
 * **Primary Flow:** *Early Risk Identification & Confidential Empathetic Outreach (Academic Director).* The Academic Director reviews contact suggestions together with their evidence and uncertainty, decides whether to contact, keep observing or dismiss with a reason, sends a reason-based message from a template, records the support agreed after a conversation, and follows up only on the contact's status.
-* **Secondary Flow 1:** *Private Academic Status Tracking & Discreet Help Request (Student).* The student privately reviews their own grades and attendance, books tutoring from any subject, replies to the director's message (talk, see tutoring, or "not now") and confirms or declines the support proposed after a conversation.
-* **Secondary Flow 2:** *Tutoring Offer & Session Management (Peer Tutor).* Peer tutors publish the subjects, topics and weekly availability they can offer and manage the sessions students book, without ever seeing a student's academic record or why a session was booked.
+* **Secondary Flow 1:** *Private Academic Status Tracking & Discreet Help Request (Student).* The student privately reviews their own grades and attendance, finds support for any subject (a meeting with a peer tutor of the program, or the university's PAAU tutoring through an external link), replies to the director's message (see support, talk with the director, or "not now") and confirms or declines the support proposed after a conversation.
+* **Secondary Flow 2:** *Meeting Requests & Availability (Peer Tutor).* Peer tutors publish the subjects they help with and their weekly availability, accept meeting requests, and close each meeting recording the topics worked, without ever seeing a student's academic record or why a meeting was requested.
 
 **Assumptions:**
 * Every student in the program has access to CIMA, not only those who receive a suggestion, so having the app never signals risk.
 * Every contact requires a reason from a closed catalog of observable academic signals; without a reason there is no contact.
-* Peer tutors are upper-year students designated by the Program Direction (or by the university's peer-tutoring program); tutor onboarding happens outside the prototype.
+* Peer tutors are upper-year students of the program who volunteer to help, including in basic science and math subjects; tutor onboarding happens outside the prototype.
+* The university's academic support program (PAAU) stays outside CIMA: CIMA never shares student data with it, and students enroll themselves through an external link.
+* CIMA complies with Chile's data protection law in force (Ley 19.628) and is designed according to Ley 21.719, which comes into force on 15 October 2027: every suggestion is decided by a person, tutors see only the subject and topic, and students can ask to correct a record.
+* Success is measured by how many students take up the support offered and whether they feel cared for rather than judged, not by a promised increase in retention.
 * Academic signals come from existing institutional systems; CIMA does not modify them.
 * The Academic Director works on desktop; students and tutors use mobile.
 
@@ -131,13 +141,13 @@ The evaluation covers 9 core UX dimensions. Click the image to view the PDF vers
 ## 5. Layer: Structure
 
 ### 5.1. Navigation Flow
-The navigation flow covers **all functionalities of the defined scope** (primary flow + two secondary flows), including the sitemap of every screen and the cross-contact point between roles.
+The navigation flow covers **all functionalities of the defined scope** (primary flow + two secondary flows), including the sitemap of every screen and the cross-contact points between roles.
 
 **📄 [View the Navigation Flow — Sitemap & Flow (PDF)](files/structure/navigation_flow.pdf)**
 
 [![Navigation Flow — Sitemap & Flow](files/structure/navigation_flow.png)](files/structure/navigation_flow.pdf)
 
-The diagram traces the role-based entry (with a role selector for users who are both student and tutor) and the three flows in scope: Academic Director (Suggestions → Case Review → Contact / Keep Observing / Dismiss → Message → Follow-up, plus the office-hours Agenda where the agreed support is recorded), Student (Private Home → Subject Detail → Tutoring → Booking → My Tutoring, the Director's Message with three replies, and the Director's Proposal to confirm) and Peer Tutor (My Offer → My Sessions → Session Detail). Six numbered cross-contact points connect the roles: (1) the director's message reaches the student; (2) the student's reply returns to the director's follow-up; (3) choosing to talk books a slot in the director's agenda; (4) the support agreed in the conversation reaches the student as a proposal; (5) a booking reaches the tutor without revealing its origin; and (6) closing a session updates the director's follow-up only as a status.
+The diagram traces the role-based entry (with a role selector for users who are both student and tutor) and the three flows in scope: Academic Director (Suggestions → Case Review → Contact / Keep Observing / Dismiss → Message → Follow-up, plus the office-hours Agenda where the agreed support is recorded), Student (My Subjects → Subject Detail → Support for the Subject → Request a Meeting → My Meetings, the Director's Message with three replies, the Director's Proposal with a tutor or a PAAU referral, and Profile) and Peer Tutor (My Meetings → Meeting Detail, My Availability and Profile). Six numbered cross-contact points connect the roles: (1) the director's message reaches the student; (2) the student's reply returns to the director's follow-up; (3) choosing to talk books a slot in the director's agenda; (4) the support agreed in the conversation reaches the student as a proposal; (5) a meeting request reaches the tutor without revealing its origin; and (6) closing a meeting updates the director's follow-up only as a status. PAAU is drawn as an external service: CIMA only links to its enrollment. Irreversible actions (sending a message or a proposal, dismissing a case, cancelling a request, marking a no-show) ask for confirmation first.
 
 ### 5.2. Customer Journey Map
 Traditional Early Warning Systems map only the administrative flow, ignoring the psychological impact on the student. To ensure CIMA remains empathetic and non-stigmatizing, we developed a **Dual-Track Customer Journey Map** to define the necessary touchpoints and interaction requirements before structuring the application.
@@ -148,6 +158,18 @@ This map explicitly traces the emotional and actionable parallel paths of both C
 * **José's Track:** Moves from the anxiety of academic struggles to the relief of receiving a supportive message, culminating in the empowerment of using the discreet self-request channel for tutoring.
 
 **📄 [View the Dual-Track Customer Journey Map (PDF)](files/Customer_journey_map.pdf)**
+
+#### Associated Interfaces
+
+Each stage of the journey maps to the high-definition screens that serve it (section 7).
+
+| Journey stage | Claudio (Director) — touchpoint → screens | José (Student) — touchpoint → screens |
+|---|---|---|
+| Risk detection | Receive a contact suggestion and review the list → **D1** Contact suggestions | Attends classes, unaware of the system → **E1** My subjects, **E2** Subject detail |
+| Case assessment | Open the case and decide whether to contact, keep observing or dismiss → **D2** Case review | — |
+| Empathetic outreach (cross-contact) | Choose a reason-based template and send it → **D3** Write message (+ confirmation) | Receives a private, supportive message → **E6** Director's message |
+| Follow-up support | Follows the contact as a status, holds the conversation and records the agreed support → **D4** Follow-up, **D5** Office-hours agenda | Finds support or confirms the proposal → **E3** Support for the subject, **E4** Request a meeting, **E5/E5b** My meetings, **E7/E7b** Director's proposal |
+| Follow-up support (tutor side) | — | The meeting reaches the peer tutor without its origin → **T1** My meetings, **T2** Meeting detail, **T3** My availability |
 
 ---
 
@@ -240,18 +262,129 @@ The sketches were consolidated into 18 wireframes, grouped by role: the Academic
 
 ### 6.5. Next Iteration
 
-Ideas evaluated by the team after this delivery, to be refined before the high-fidelity interfaces:
+Ideas evaluated by the team after the low-fi delivery. All of them were carried into the high-fidelity interfaces (section 7.1):
 
-* A tutor-meeting request model.
-* Linking the university's existing tutoring (PAAU) instead of duplicating it.
-* Sample subjects and UX personas aligned with the real curriculum, including upper-year students with delayed courses.
-* Navigable prototype links in Figma.
+* A tutor-meeting request model → meetings requested by the student and accepted by the tutor (E4, E5, T1).
+* Linking the university's existing tutoring (PAAU) instead of duplicating it → PAAU card and referral (E3, E7b).
+* Sample subjects aligned with the real curriculum → Object-Oriented Programming, Differential Equations and Calculus across all screens.
+* Navigable prototype links in Figma → section 7.5.
 
 ---
 
 ## 7. Layer: Surface
 
-High-definition interfaces of each functionality in scope and the navigable prototype are **pending for this milestone**. HD exports will be stored in `files/mockups/`.
+### 7.1. Interface Evolution
+
+Each key screen went through three stages: the paper sketch (6.1), the consolidated wireframe (6.2) and the high-fidelity interface. The table summarizes what changed between the wireframes and the HD interfaces, and why.
+
+| Change (wireframes → HD) | Screens | Reason |
+|---|---|---|
+| The tutoring catalog became **Support for the subject**: peer tutors of the program plus a PAAU card | E3 | The university already runs tutoring (PAAU); linking it avoids duplicating it. Program tutors cover what PAAU does not. |
+| "Booking a seat" became **requesting a meeting** with a topic and a time, which the tutor accepts | E4, E5, T1 | A request is more honest than a booking: the tutor still has to accept, so the student sees it as *pending* until then. |
+| "My offer" became **My availability**; sessions became meetings | T1–T3 | Tutors publish subjects and time blocks, not a product. "Meeting" is the word the director and students already use. |
+| The director's proposal splits into **meeting with a tutor** or **PAAU referral** | E7, E7b, D5 | The agreed support has two real outcomes. For PAAU, CIMA only links to enrollment and never shares data. |
+| **Profile** screens added | E8, T4 | The bottom navigation and the role selector already pointed to a profile; T4 lets a tutor switch to the student view. |
+| Privacy reminders removed from the screens | E6, E7, T1, T2 | Repeated "only you can see this" notes would saturate a real app. Privacy is built into what each role can see instead of being announced. |
+| Confirmation dialogs and snackbars added | C1–C5, S1–S10 | Prevent errors before irreversible actions and confirm the result after lighter ones (Nielsen heuristics #5 and #1). |
+| Sample subjects aligned with the real curriculum | All | Object-Oriented Programming, Differential Equations and Calculus come from the Computer Engineering curriculum, so the story is consistent across screens. |
+| The director's message opens with its purpose, names a concrete fact, invites the student to correct a wrong record and is signed by the director | D3, E6, E7, E7b | Letters with these traits reduced shame in academic-probation studies, and personal outreach works better than institutional notices. |
+| Evidence tags show counts instead of adjectives | D1 | "2 unrecorded submissions · 3 weeks" can be checked; "consistent evidence" alone cannot. |
+| "Dismiss" stays disabled until a reason is chosen | D2, D2b | The reason is mandatory, so the interface prevents the error instead of reporting it. |
+| Tutors can decline a request, and students can propose another time to the tutor | T1, E7c | Both sides of a meeting can say no or suggest an alternative. |
+| Repeated pieces became local components with spacing and radius tokens | All | Tags, avatars, data rows and the stepper are now components, so the screens stay consistent when they change. |
+| The teal palette was replaced by sage and sand, with near-white backgrounds | All | Reviewers found the teal version too blue. The team compared a toned-down teal with a sage palette from Adobe Color and chose sage: it reads more formal and supportive and leaves the case content as the focus. |
+
+The same screens can be compared across stages: paper sketches in section 6.1, wireframes in section 6.2 and HD interfaces in section 7.3.
+
+### 7.2. Visual System
+
+The interfaces are built with the official **Material 3 Design Kit** for Figma, so buttons, chips, fields, navigation, dialogs and snackbars are community components with their standard states.
+
+* **Color:** a sage-and-sand palette based on an Adobe Color theme chosen by the team (`#658C7E`, `#BFBDA3`, `#F2E9D8`, `#F2F2F2`, `#0D0D0D`), mapped to Material 3 color roles as Figma variables. The sage was darkened to `#4A6F62` for buttons and links so white text stays readable; tonal buttons and avatars use a light sage tint (`#E1EBE6`), and backgrounds are near-white neutrals (`#F8F8F8`, side menu `#F3F3F2`). The first teal palette ("Petróleo", `#23646F`) is kept in the file as a record of the previous version.
+* **Sand means information only:** the sand container (`#EBD9AE`) marks neutral facts such as "You teach this subject". It is never used for risk, so it does not read as a warning.
+* **No alarm colors:** the unread-message badge uses the primary color instead of red, and case tags use low-emphasis neutral containers, so nothing reads as a warning or a risk label.
+* **Typography:** Roboto with the Material 3 type scale, defined as text styles.
+* **Local components and tokens:** CIMA's own patterns (status tag, avatar, data row and stepper) are local components, and spacing and corner radius come from a second variable collection. The component board documents what each status color means and when to use a dialog or a snackbar.
+
+![CIMA components](files/mockups/components.png)
+* **Contrast:** body text on the background is 18.3:1, sage text and links on the background 5.29:1, white text on primary buttons 5.61:1 and text on tonal buttons 13.47:1, all above the WCAG 2.1 AA minimum of 4.5:1. Field borders reach 4.49:1 against the 3:1 required for UI components.
+* **Platforms:** the director works on desktop (1440 × 1024); students and peer tutors use mobile (412 × 917).
+
+### 7.3. High-Fidelity Interfaces
+
+**Figma file:** [CIMA — Interfaces HD](https://www.figma.com/design/YpZ6V9DTizmdQKXiYsQVcw)
+**PDF:** [CIMA — HD interfaces (PDF)](files/mockups/CIMA_HD_interfaces.pdf)
+
+#### Academic Director (desktop) — primary flow
+
+| ID | Screen | Purpose |
+|---|---|---|
+| D1 | Contact suggestions | Cases with reason, trend and level of evidence; incomplete-data cases apart; a tag when the director teaches the course. |
+| D2 / D2b | Case review | Observed signals, sources and period; contact, keep observing or dismiss with a reason (D2b: reason chosen, "Dismiss" enabled). |
+| D3 | Write message | Reason-based template, language check, the options the student will see, and a live preview. |
+| D4 | Follow-up | Contact status only; search by name. |
+| D5 | Office-hours agenda | Weekly slots; after the conversation, record the agreed support (tutor or PAAU) and send it as a proposal. |
+
+![D1 Contact suggestions](files/mockups/d1_contact-suggestions.png)
+![D2 Case review](files/mockups/d2_case-review.png)
+![D3 Write message](files/mockups/d3_write-message.png)
+![D4 Follow-up](files/mockups/d4_follow-up.png)
+![D5 Office-hours agenda](files/mockups/d5_office-hours.png)
+
+#### Access and Student (mobile) — secondary flow 1
+
+| ID | Screen | Purpose |
+|---|---|---|
+| G1 | Sign in | Institutional account. |
+| G2 | Role selector | For users who are both student and tutor. |
+| E1 | My subjects | Own grades and attendance; find support for each subject. |
+| E2 | Subject detail | Grades, attendance and submissions. |
+| E3 | Support for the subject | Peer tutors of the program and the PAAU card. |
+| E4 | Request a meeting | Topic, day and time; option to open the meeting to other students. |
+| E5 / E5b | My meetings | Upcoming meetings and pending requests; past meetings with optional feedback. |
+| E6 | Director's message | Private message with three replies: see support, talk with the director, or "not now". |
+| E7 / E7b | Director's proposal | Meeting with a tutor to confirm, or a link to PAAU enrollment; "not now" always available. |
+| E7c | Propose another time | The tutor's free slots, to suggest a different time for the proposed meeting. |
+| E8 | Profile | Personal information and notifications. |
+
+![D2b Case review — reason chosen](files/mockups/d2b_case-review-reason.png)
+
+![G1 Sign in](files/mockups/g1_sign-in.png) ![G2 Role selector](files/mockups/g2_role-selector.png) ![E1 My subjects](files/mockups/e1_my-subjects.png) ![E2 Subject detail](files/mockups/e2_subject-detail.png)
+![E3 Support for the subject](files/mockups/e3_subject-support.png) ![E4 Request a meeting](files/mockups/e4_request-meeting.png) ![E5 My meetings](files/mockups/e5_my-meetings.png) ![E5b Past meetings](files/mockups/e5b_my-meetings-past.png)
+![E6 Director's message](files/mockups/e6_director-message.png) ![E7 Proposal — tutor](files/mockups/e7_proposal-tutor.png) ![E7b Proposal — PAAU](files/mockups/e7b_proposal-paau.png) ![E7c Propose another time](files/mockups/e7c_propose-another-time.png) ![E8 Profile](files/mockups/e8_student-profile.png)
+
+#### Peer Tutor (mobile) — secondary flow 2
+
+| ID | Screen | Purpose |
+|---|---|---|
+| T1 | My meetings | New requests to accept or decline and this week's meetings, without academic data or origin. |
+| T2 | Meeting detail | Meeting data; mark as done or no-show and record the topics worked. |
+| T3 | My availability | Subjects, weekly time blocks, open meetings with a seat limit, and anonymous most-requested topics. |
+| T4 | Profile | Personal information, notifications and switch to the student view. |
+
+![T1 My meetings](files/mockups/t1_tutor-meetings.png) ![T2 Meeting detail](files/mockups/t2_meeting-detail.png) ![T3 My availability](files/mockups/t3_availability.png) ![T4 Profile](files/mockups/t4_tutor-profile.png)
+
+### 7.4. Confirmations and Feedback
+
+Two levels of feedback, using Material 3 components:
+
+* **Dialog before an action that cannot be undone or that reaches another person:** send a message (D3), send a proposal (D5), dismiss a case (D2), cancel a meeting request (E5) and record a no-show (T2). Each dialog names the action and its consequence, and its buttons say what they do ("Send message" / "Review") instead of "OK" / "Cancel".
+* **Snackbar after a lighter action:** message or proposal sent, case kept under observation, request accepted or declined, request cancelled, new time proposed, meeting marked as done, no-show recorded and changes saved. Each one uses the same verb as the button that triggered it ("Send proposal" → "Proposal sent"). It disappears after 4 seconds, is announced to screen readers as a status message, and always repeats information that is also visible on the screen.
+* **Accessibility notes in Figma:** dialogs, snackbars, back buttons and the stepper carry annotations for developers: initial focus on the least destructive option, Escape to close, status role for snackbars, accessible names for icon-only buttons and 48 × 48 dp touch targets.
+* **No confirmation on "Not now, thanks":** declining must be as easy as accepting; asking "are you sure?" would turn it into pressure.
+
+### 7.5. Navigable Prototype
+
+**▶ [Open the navigable prototype (Figma)](https://www.figma.com/proto/YpZ6V9DTizmdQKXiYsQVcw?node-id=64-100&starting-point-node-id=64%3A100)**
+
+The prototype covers every screen in scope and has five starting points:
+
+1. **Academic Director (primary flow):** suggestions → case review → message → follow-up → agenda and agreed support.
+2. **Student:** sign in → role → my subjects → support for the subject → request a meeting → my meetings; director's message and profile from the bottom navigation.
+3. **Student — proposal with a tutor (E7)** and **4. Student — PAAU referral (E7b)**.
+5. **Peer Tutor:** my meetings → meeting detail; availability and profile from the bottom navigation.
+
+Links to the external PAAU site are not connected in the prototype.
 
 ---
 
