@@ -77,6 +77,7 @@ Every change was proposed first and applied in Figma only after the team approve
 **Accepted**
 - **Five starting points**: director, student, proposal with a tutor, PAAU referral, and tutor. *Why:* each flow can be shown on its own in the presentation.
 - **Dialogs and snackbars as overlays**, with snackbars closing by themselves. *Why:* the prototype shows the real feedback without extra screens.
+- **Choosing a dismissal reason in D2 opens a separate screen (D2b)** where "Dismiss" is enabled, instead of simulating the change with variables. *Why:* a separate screen is simpler to maintain and shows the two states clearly when presenting.
 
 ### 6. Visual system (palette, components, tokens)
 
