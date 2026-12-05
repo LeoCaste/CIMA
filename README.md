@@ -410,8 +410,6 @@ Links to the external PAAU site are not connected in the prototype.
 
 ## 8. AI Usage Log
 
-Declaration and traceability of AI-assisted decisions on the milestone artifacts.
+Declaration and traceability of AI-assisted decisions on the iteration of the high-fidelity interfaces.
 
-* **Log file:** [AI-usage-log.md](files/AI-usage-log.md)
-
-> ⏳ Pending: the log is intentionally left empty for this milestone and will be completed with the HD artifacts.
+* **Log file:** [AI-usage-log.md](files/AI-usage-log.md) — tools, assisted artifacts and at least three reasoned decisions per artifact.

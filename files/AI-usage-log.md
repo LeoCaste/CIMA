@@ -1,3 +1,91 @@
-# AI Usage Log — Hito CIMA
+# AI Usage Log — CIMA · Milestone 1
 
-Pendiente de completar.
+This annex declares the AI assistance used in the project, as required by the course's AI usage policy. In Milestone 1, AI assisted the **iteration of the high-fidelity (HD) interfaces**, starting from the low-fi wireframes delivered on 22 October 2026.
+
+For each assisted artifact we record the tool, the general instruction we gave, and what we accepted and corrected, with the reason.
+
+---
+
+## Tools
+
+| Tool | What we used it for |
+| --- | --- |
+| **Claude** with the official **Figma connector** | Building the HD screens in our Figma file and applying the changes we approved. |
+| **Claude design skills:** `design-critique`, `accessibility-review`, `ux-copy`, `design-system`, `frontend-design` | Reviewing the HD screens: usability and hierarchy, WCAG accessibility, interface text, consistency of components and tokens, and visual direction. Their findings were proposals; we decided which ones to apply. |
+
+Every change was proposed first and applied in Figma only after the team approved it.
+
+## Assisted artifacts
+
+| Artifact | Screens | General instruction |
+| --- | --- | --- |
+| 1. Academic Director screens | D1–D5, D2b | Turn the director's wireframes into desktop HD screens with Material 3 components, keeping the structure reason → evidence → human decision. |
+| 2. Access and Student screens | G1–G2, E1–E8, E7c | Turn the student's wireframes into mobile HD screens, keeping every reply optional and "Not now, thanks" always available. |
+| 3. Peer Tutor screens | T1–T4 | Turn the tutor's wireframes into mobile HD screens where the tutor never sees academic data or why a meeting was requested. |
+| 4. Confirmations and feedback | C1–C5, S1–S10 | Add a confirmation before important actions and feedback after them, using Material 3 dialogs and snackbars. |
+| 5. Navigable prototype | All HD screens | Connect every screen in scope into a prototype that covers the primary flow and both secondary flows. |
+| 6. Visual system | Palette, components, tokens | Define a formal, non-alarming visual system on Material 3 and keep it consistent across all screens. |
+
+---
+
+## Decision trace
+
+### 1. Academic Director screens (D1–D5, D2b)
+
+**Accepted**
+- **Evidence shown as counts** ("2 unrecorded submissions · 3 weeks") instead of adjectives. *Why:* the director can check a number; "consistent evidence" cannot be checked.
+- **"Dismiss" disabled until a reason is chosen**, with its own state (D2b). *Why:* the reason is mandatory, so the screen prevents the mistake instead of reporting it.
+- **A rewritten message template**: purpose first, one concrete fact, an invitation to correct a wrong record, and the director's signature. *Why:* a personal, specific message is less likely to make the student feel labeled.
+
+**Corrected**
+- The status "No reply · reminder sent" became **"No reply"**. *Why:* CIMA does not send automatic reminders, so the label promised something outside our scope.
+- The unread-message badge was red (the Material 3 default); we changed it to **the primary color**. *Why:* red reads as an alert, and nothing in CIMA should look like a risk label.
+
+### 2. Access and Student screens (G1–G2, E1–E8, E7c)
+
+**Accepted**
+- **"Propose another time" (E7c)** in the director's proposal. *Why:* the student gets an alternative besides accepting or declining.
+
+**Corrected**
+- We **removed the privacy reminders** that had been added to the screens ("Only you can see this message", "León will only see the subject and topic"). *Why:* repeated reminders would fill a real app; privacy comes from what each role can see, not from announcing it.
+- A meeting request appeared in "My meetings" (E5) as a confirmed meeting; we changed it to **"Pending" with "Cancel request"**. *Why:* the tutor still has to accept it (T1), so the two screens contradicted each other.
+- The proposed student profile (E8) was reduced to **a simple screen** with personal information and notifications. *Why:* the profile icon needed a destination, but no flow in scope needs more.
+
+### 3. Peer Tutor screens (T1–T4)
+
+**Accepted**
+- **"Accept"** as the label for a new request (T1), after we questioned it. *Why:* it is the most formal word available for the action.
+- **A "Decline" option** next to "Accept" (T1). *Why:* a tutor must be able to say no.
+- **Stepper buttons enlarged to 48 × 48 dp** (T3), from the accessibility review. *Why:* the smaller buttons were below the recommended touch target size.
+
+**Corrected**
+- The open-meetings switch (T3) had extra elements around it; we asked for **a simpler switch**. *Why:* it added visual weight to a simple on/off setting.
+
+### 4. Confirmations and feedback (C1–C5, S1–S10)
+
+**Accepted**
+- **Dialogs only before five actions** that cannot be undone or that reach another person; snackbars after lighter actions. *Why:* confirming everything adds friction without protecting anything.
+- **No confirmation on "Not now, thanks".** *Why:* declining must be as easy as accepting; "are you sure?" would pressure the student.
+- **The same verb in a button and its snackbar** ("Send proposal" → "Proposal sent"), from the text review. *Why:* the user can link each result to the action that caused it.
+
+**Corrected**
+- Snackbars closed after 3 seconds; we changed them to **4 seconds**. *Why:* 3 seconds was too short to read the message.
+- The dark background behind dialogs was fully opaque; we set it to **32 % opacity**. *Why:* it hid the screen behind the dialog in the prototype.
+
+### 5. Navigable prototype
+
+**Accepted**
+- **Five starting points**: director, student, proposal with a tutor, PAAU referral, and tutor. *Why:* each flow can be shown on its own in the presentation.
+- **Dialogs and snackbars as overlays**, with snackbars closing by themselves. *Why:* the prototype shows the real feedback without extra screens.
+
+### 6. Visual system (palette, components, tokens)
+
+**Accepted**
+- **The team's sage darkened** from `#658C7E` to `#4A6F62` for buttons and links. *Why:* the original gave 3.75:1 with white text; the darker tone reaches 5.61:1, above WCAG AA.
+- **Sand used only for neutral information**, never for risk. *Why:* in an academic-alert app a warm color could be read as a warning.
+- **Repeated pieces turned into local components** (status tag, avatar, data row, stepper) with spacing and radius tokens. *Why:* the screens stay consistent when a piece changes.
+
+**Corrected**
+- The first palette was a blue-toned teal ("Petróleo", `#23646F`); we replaced it with **a sage-and-sand palette we chose in Adobe Color**. *Why:* people outside the team found the app too blue, and we wanted a more formal look.
+- Tonal buttons and the active menu item used the palette's khaki; we changed them to **a light sage tint**. *Why:* khaki did not feel formal enough for an institutional tool.
+- The backgrounds were light gray (`#F2F2F2`, side menu `#EDEDEC`); we moved them **closer to white** (`#F8F8F8`, `#F3F3F2`). *Why:* we wanted lighter backgrounds in the main area and the side menu.
