@@ -121,7 +121,6 @@ The complete competitive benchmark (Civitas Learning, EAB Navigate360, and Sales
 📄 **[View the Complete Competitive Benchmark Analysis (PDF)](files/benchmark/Benchmark.pdf)**
 
 
-
 The deck includes the feature map (map of ideas), the synthetic comparative matrix (9 core UX dimensions), annotated screenshots per tool, key findings, and the design decisions adopted/adapted/avoided. The exploration criteria are summarized in its *Evaluation Dimensions* slide.
 
 #### Feature Map
@@ -294,21 +293,20 @@ Each key screen went through three stages: the paper sketch (6.1), the consolida
 | Repeated pieces became local components with spacing and radius tokens | All | Tags, avatars, data rows and the stepper are now components, so the screens stay consistent when they change. |
 | The teal palette was replaced by sage and sand, with near-white backgrounds | All | Reviewers found the teal version too blue. The team compared a toned-down teal with a sage palette from Adobe Color and chose sage: it reads more formal and supportive and leaves the case content as the focus. |
 
-The same screens can be compared across stages: paper sketches in section 6.1, wireframes in section 6.2 and HD interfaces in section 7.3.
+Each board shows one key flow across the three stages, with the key reasons for its changes:
+
+![Evolution — review a case](files/mockups/evolution/evolution_review-case.png)
+![Evolution — contact the student](files/mockups/evolution/evolution_contact-student.png)
+![Evolution — find support](files/mockups/evolution/evolution_find-support.png)
+![Evolution — peer tutor](files/mockups/evolution/evolution_peer-tutor.png)
 
 ### 7.2. Visual System
 
-The interfaces are built with the official **Material 3 Design Kit** for Figma, so buttons, chips, fields, navigation, dialogs and snackbars are community components with their standard states.
+The screens use the official **Material 3 Design Kit** for Figma, so buttons, fields, navigation, dialogs and snackbars are community components with their standard states. Text uses Roboto with the Material 3 type scale.
 
-* **Color:** a sage-and-sand palette based on an Adobe Color theme chosen by the team (`#658C7E`, `#BFBDA3`, `#F2E9D8`, `#F2F2F2`, `#0D0D0D`), mapped to Material 3 color roles as Figma variables. The sage was darkened to `#4A6F62` for buttons and links so white text stays readable; tonal buttons and avatars use a light sage tint (`#E1EBE6`), and backgrounds are near-white neutrals (`#F8F8F8`, side menu `#F3F3F2`). The first teal palette ("Petróleo", `#23646F`) is kept in the file as a record of the previous version.
-* **Sand means information only:** the sand container (`#EBD9AE`) marks neutral facts such as "You teach this subject". It is never used for risk, so it does not read as a warning.
-* **No alarm colors:** the unread-message badge uses the primary color instead of red, and case tags use low-emphasis neutral containers, so nothing reads as a warning or a risk label.
-* **Typography:** Roboto with the Material 3 type scale, defined as text styles.
-* **Local components and tokens:** CIMA's own patterns (status tag, avatar, data row and stepper) are local components, and spacing and corner radius come from a second variable collection. The component board documents what each status color means and when to use a dialog or a snackbar.
-
-![CIMA components](files/mockups/components.png)
-* **Contrast:** body text on the background is 18.3:1, sage text and links on the background 5.29:1, white text on primary buttons 5.61:1 and text on tonal buttons 13.47:1, all above the WCAG 2.1 AA minimum of 4.5:1. Field borders reach 4.49:1 against the 3:1 required for UI components.
-* **Platforms:** the director works on desktop (1440 × 1024); students and peer tutors use mobile (412 × 917).
+* **Color:** a calm sage-and-sand palette taken from Adobe Color, on near-white backgrounds. Sage marks actions and sand marks neutral information; no screen uses red or warning colors for a student's situation.
+* **Contrast:** all text meets WCAG 2.1 AA (4.5:1 or higher).
+* **Platforms:** desktop for the director (1440 × 1024) and mobile for students and tutors (412 × 917).
 
 ### 7.3. High-Fidelity Interfaces
 
@@ -325,11 +323,14 @@ The interfaces are built with the official **Material 3 Design Kit** for Figma, 
 | D4 | Follow-up | Contact status only; search by name. |
 | D5 | Office-hours agenda | Weekly slots; after the conversation, record the agreed support (tutor or PAAU) and send it as a proposal. |
 
-![D1 Contact suggestions](files/mockups/d1_contact-suggestions.png)
-![D2 Case review](files/mockups/d2_case-review.png)
-![D3 Write message](files/mockups/d3_write-message.png)
-![D4 Follow-up](files/mockups/d4_follow-up.png)
-![D5 Office-hours agenda](files/mockups/d5_office-hours.png)
+<p>
+  <img src="files/mockups/d1_contact-suggestions.png" alt="D1 Contact suggestions" width="49%">
+  <img src="files/mockups/d2_case-review.png" alt="D2 Case review" width="49%">
+  <img src="files/mockups/d2b_case-review-reason.png" alt="D2b Case review — reason chosen" width="49%">
+  <img src="files/mockups/d3_write-message.png" alt="D3 Write message" width="49%">
+  <img src="files/mockups/d4_follow-up.png" alt="D4 Follow-up" width="49%">
+  <img src="files/mockups/d5_office-hours.png" alt="D5 Office-hours agenda" width="49%">
+</p>
 
 #### Access and Student (mobile) — secondary flow 1
 
@@ -347,11 +348,25 @@ The interfaces are built with the official **Material 3 Design Kit** for Figma, 
 | E7c | Propose another time | The tutor's free slots, to suggest a different time for the proposed meeting. |
 | E8 | Profile | Personal information and notifications. |
 
-![D2b Case review — reason chosen](files/mockups/d2b_case-review-reason.png)
-
-![G1 Sign in](files/mockups/g1_sign-in.png) ![G2 Role selector](files/mockups/g2_role-selector.png) ![E1 My subjects](files/mockups/e1_my-subjects.png) ![E2 Subject detail](files/mockups/e2_subject-detail.png)
-![E3 Support for the subject](files/mockups/e3_subject-support.png) ![E4 Request a meeting](files/mockups/e4_request-meeting.png) ![E5 My meetings](files/mockups/e5_my-meetings.png) ![E5b Past meetings](files/mockups/e5b_my-meetings-past.png)
-![E6 Director's message](files/mockups/e6_director-message.png) ![E7 Proposal — tutor](files/mockups/e7_proposal-tutor.png) ![E7b Proposal — PAAU](files/mockups/e7b_proposal-paau.png) ![E7c Propose another time](files/mockups/e7c_propose-another-time.png) ![E8 Profile](files/mockups/e8_student-profile.png)
+<p>
+  <img src="files/mockups/g1_sign-in.png" alt="G1 Sign in" width="24%">
+  <img src="files/mockups/g2_role-selector.png" alt="G2 Role selector" width="24%">
+  <img src="files/mockups/e1_my-subjects.png" alt="E1 My subjects" width="24%">
+  <img src="files/mockups/e2_subject-detail.png" alt="E2 Subject detail" width="24%">
+</p>
+<p>
+  <img src="files/mockups/e3_subject-support.png" alt="E3 Support for the subject" width="24%">
+  <img src="files/mockups/e4_request-meeting.png" alt="E4 Request a meeting" width="24%">
+  <img src="files/mockups/e5_my-meetings.png" alt="E5 My meetings" width="24%">
+  <img src="files/mockups/e5b_my-meetings-past.png" alt="E5b Past meetings" width="24%">
+</p>
+<p>
+  <img src="files/mockups/e6_director-message.png" alt="E6 Director's message" width="24%">
+  <img src="files/mockups/e7_proposal-tutor.png" alt="E7 Proposal — tutor" width="24%">
+  <img src="files/mockups/e7b_proposal-paau.png" alt="E7b Proposal — PAAU" width="24%">
+  <img src="files/mockups/e7c_propose-another-time.png" alt="E7c Propose another time" width="24%">
+  <img src="files/mockups/e8_student-profile.png" alt="E8 Profile" width="24%">
+</p>
 
 #### Peer Tutor (mobile) — secondary flow 2
 
@@ -362,7 +377,12 @@ The interfaces are built with the official **Material 3 Design Kit** for Figma, 
 | T3 | My availability | Subjects, weekly time blocks, open meetings with a seat limit, and anonymous most-requested topics. |
 | T4 | Profile | Personal information, notifications and switch to the student view. |
 
-![T1 My meetings](files/mockups/t1_tutor-meetings.png) ![T2 Meeting detail](files/mockups/t2_meeting-detail.png) ![T3 My availability](files/mockups/t3_availability.png) ![T4 Profile](files/mockups/t4_tutor-profile.png)
+<p>
+  <img src="files/mockups/t1_tutor-meetings.png" alt="T1 My meetings" width="24%">
+  <img src="files/mockups/t2_meeting-detail.png" alt="T2 Meeting detail" width="24%">
+  <img src="files/mockups/t3_availability.png" alt="T3 My availability" width="24%">
+  <img src="files/mockups/t4_tutor-profile.png" alt="T4 Profile" width="24%">
+</p>
 
 ### 7.4. Confirmations and Feedback
 
