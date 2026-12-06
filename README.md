@@ -290,6 +290,13 @@ Each key screen went through three stages: the paper sketch (6.1), the consolida
 | Evidence tags show counts instead of adjectives | D1 | "2 unrecorded submissions · 3 weeks" can be checked; "consistent evidence" alone cannot. |
 | "Dismiss" stays disabled until a reason is chosen | D2, D2b | The reason is mandatory, so the interface prevents the error instead of reporting it. |
 | Tutors can decline a request, and students can propose another time to the tutor | T1, E7c | Both sides of a meeting can say no or suggest an alternative. |
+| A **Meetings** tab was added to the student's bottom navigation, next to Profile | E1–E8 | Students had no way back to a request they had sent. Profile stays in the bar, as in the tutor's, so it does not move for someone with both roles. |
+| Suggestions keep only status filters with counts, plus search by name and a subject selector | D1 | Two controls filtered by subject, and incomplete-data cases appeared twice. |
+| Follow-up statuses use one color per filter group: waiting, in progress, closed | D4 | Statuses of different groups shared the same color. |
+| Each grade shows its evaluation, and the whole subject card opens the detail | E1 | Grades were hard to read without opening the detail, and each card repeated two buttons. |
+| Day and time are chosen with full-width options, and the chosen time goes inside the button; students choose the modality and tutors say which ones they offer | E4, E6, E7c, T3 | Larger targets, one less line to read, and modality was shown in meetings but could not be chosen. |
+| No time comes preselected in the director's message | E6 | A preselected option pushes the student to accept, which contradicts "replying is optional". |
+| "Retire request" replaced "cancel" everywhere | E5, E4, E7c, C4, S7, T2 | In a dialog, "Cancel" reads as closing the dialog. |
 | Repeated pieces became local components with spacing and radius tokens | All | Tags, avatars, data rows and the stepper are now components, so the screens stay consistent when they change. |
 | The teal palette was replaced by sage and sand, with near-white backgrounds | All | Reviewers found the teal version too blue. The team compared a toned-down teal with a sage palette from Adobe Color and chose sage: it reads more formal and supportive and leaves the case content as the focus. |
 
@@ -317,10 +324,10 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
 
 | ID | Screen | Purpose |
 |---|---|---|
-| D1 | Contact suggestions | Cases with reason, trend and level of evidence; incomplete-data cases apart; a tag when the director teaches the course. |
+| D1 | Contact suggestions | Cases with reason, trend and level of evidence; status filters with counts, search by name and subject selector; a tag when the director teaches the course. |
 | D2 / D2b | Case review | Observed signals, sources and period; contact, keep observing or dismiss with a reason (D2b: reason chosen, "Dismiss" enabled). |
 | D3 | Write message | Reason-based template, language check, the options the student will see, and a live preview. |
-| D4 | Follow-up | Contact status only; search by name. |
+| D4 | Follow-up | Contact status only, colored by group (waiting, in progress, closed); search by name. |
 | D5 | Office-hours agenda | Weekly slots; after the conversation, record the agreed support (tutor or PAAU) and send it as a proposal. |
 
 <p>
@@ -338,11 +345,11 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
 |---|---|---|
 | G1 | Sign in | Institutional account. |
 | G2 | Role selector | For users who are both student and tutor. |
-| E1 | My subjects | Own grades and attendance; find support for each subject. |
+| E1 | My subjects | Own grades, labeled by evaluation, and attendance; each card opens the subject detail; find support for each subject. |
 | E2 | Subject detail | Grades, attendance and submissions. |
 | E3 | Support for the subject | Peer tutors of the program and the PAAU card. |
-| E4 | Request a meeting | Topic, day and time; option to open the meeting to other students. |
-| E5 / E5b | My meetings | Upcoming meetings and pending requests; past meetings with optional feedback. |
+| E4 | Request a meeting | Topic, day, time and modality; option to open the meeting to other students. |
+| E5 / E5b | My meetings | Pending requests and upcoming meetings, from the Meetings tab; past meetings with optional feedback. |
 | E6 | Director's message | Private message with three replies: see support, talk with the director, or "not now". |
 | E7 / E7b | Director's proposal | Meeting with a tutor to confirm, or a link to PAAU enrollment; "not now" always available. |
 | E7c | Propose another time | The tutor's free slots, to suggest a different time for the proposed meeting. |
@@ -374,7 +381,7 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
 |---|---|---|
 | T1 | My meetings | New requests to accept or decline and this week's meetings, without academic data or origin. |
 | T2 | Meeting detail | Meeting data; mark as done or no-show and record the topics worked. |
-| T3 | My availability | Subjects, weekly time blocks, open meetings with a seat limit, and anonymous most-requested topics. |
+| T3 | My availability | Subjects, modalities offered, weekly time blocks, open meetings with a seat limit, and anonymous most-requested topics. |
 | T4 | Profile | Personal information, notifications and switch to the student view. |
 
 <p>
@@ -388,8 +395,8 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
 
 Two levels of feedback, using Material 3 components:
 
-* **Dialog before an action that cannot be undone or that reaches another person:** send a message (D3), send a proposal (D5), dismiss a case (D2), cancel a meeting request (E5) and record a no-show (T2). Each dialog names the action and its consequence, and its buttons say what they do ("Send message" / "Review") instead of "OK" / "Cancel".
-* **Snackbar after a lighter action:** message or proposal sent, case kept under observation, request accepted or declined, request cancelled, new time proposed, meeting marked as done, no-show recorded and changes saved. Each one uses the same verb as the button that triggered it ("Send proposal" → "Proposal sent"). It disappears after 4 seconds, is announced to screen readers as a status message, and always repeats information that is also visible on the screen.
+* **Dialog before an action that cannot be undone or that reaches another person:** send a message (D3), send a proposal (D5), dismiss a case (D2), retire a meeting request (E5) and record a no-show (T2). Each dialog names the action and its consequence, and its buttons say what they do ("Send message" / "Review") instead of "OK" / "Cancel".
+* **Snackbar after a lighter action:** message or proposal sent, case kept under observation, request accepted or declined, request retired, new time proposed, meeting marked as done, no-show recorded and changes saved. Each one uses the same verb as the button that triggered it ("Send proposal" → "Proposal sent"). It disappears after 4 seconds, is announced to screen readers as a status message, and always repeats information that is also visible on the screen.
 * **Accessibility notes in Figma:** dialogs, snackbars, back buttons and the stepper carry annotations for developers: initial focus on the least destructive option, Escape to close, status role for snackbars, accessible names for icon-only buttons and 48 × 48 dp touch targets.
 * **No confirmation on "Not now, thanks":** declining must be as easy as accepting; asking "are you sure?" would turn it into pressure.
 
@@ -400,7 +407,7 @@ Two levels of feedback, using Material 3 components:
 The prototype covers every screen in scope and has five starting points:
 
 1. **Academic Director (primary flow):** suggestions → case review → message → follow-up → agenda and agreed support.
-2. **Student:** sign in → role → my subjects → support for the subject → request a meeting → my meetings; director's message and profile from the bottom navigation.
+2. **Student:** sign in → role → my subjects → support for the subject → request a meeting → my meetings; director's message, meetings and profile from the bottom navigation.
 3. **Student — proposal with a tutor (E7)** and **4. Student — PAAU referral (E7b)**.
 5. **Peer Tutor:** my meetings → meeting detail; availability and profile from the bottom navigation.
 

@@ -25,6 +25,7 @@ Every change was proposed first and applied in Figma only after the team approve
 | 4. Confirmations and feedback | C1–C5, S1–S10 | Add a confirmation before important actions and feedback after them, using Material 3 dialogs and snackbars. |
 | 5. Navigable prototype | All HD screens | Connect every screen in scope into a prototype that covers the primary flow and both secondary flows. |
 | 6. Visual system | Palette, components, tokens | Define a formal, non-alarming visual system on Material 3 and keep it consistent across all screens. |
+| 7. Review against the Laws of UX | D1, D2, D4, E1, E4–E8, T2, T3, C4, S7 | Evaluate the HD screens against the Laws of UX, propose the changes worth making, and show them on a copy of the screens before deciding. |
 
 ---
 
@@ -90,3 +91,23 @@ Every change was proposed first and applied in Figma only after the team approve
 - The first palette was a blue-toned teal ("Petróleo", `#23646F`); we replaced it with **a sage-and-sand palette we chose in Adobe Color**. *Why:* people outside the team found the app too blue, and we wanted a more formal look.
 - Tonal buttons and the active menu item used the palette's khaki; we changed them to **a light sage tint**. *Why:* khaki did not feel formal enough for an institutional tool.
 - The backgrounds were light gray (`#F2F2F2`, side menu `#EDEDEC`); we moved them **closer to white** (`#F8F8F8`, `#F3F3F2`). *Why:* we wanted lighter backgrounds in the main area and the side menu.
+
+### 7. Review against the Laws of UX (D1, D2, D4, E1, E4–E8, T2, T3, C4, S7)
+
+The review produced a catalog of proposed changes. We applied the accepted ones on a copy of the screens, checked them as a team, and only then moved them to the final screens.
+
+**Accepted**
+- **A "Meetings" tab** in the student's bottom navigation, with the profile opened from the avatar. *Why:* students had no way back to a request they had sent.
+- **One filtering mechanism in Suggestions (D1)**: status filters with counts, search by name and a subject selector. *Why:* two controls filtered by subject, and incomplete-data cases appeared twice.
+- **Grades labeled by evaluation and the whole subject card opening the detail (E1).** *Why:* grades could not be read without opening the detail, and each card repeated two buttons.
+- **The chosen day and time inside the request button (E4, E7c).** *Why:* the selection stays visible at the moment of confirming, with one less line to read.
+- **No preselected time in the director's message (E6).** *Why:* a preselected option pushes the student to accept, and replying is optional.
+- **Help text under the dismissal reason (D2) and "Previous" disabled on the first case.** *Why:* a disabled button should say why, and a control without a destination breaks navigation.
+
+**Corrected**
+- The review proposed a different color for each Follow-up status group; after the first version, "waiting" and "closed" looked almost the same, so we **used sand for "waiting"**. *Why:* sand already means "waiting for someone else" in our usage guide.
+- The review proposed renaming "Cancel request" only in the dialog; we used **"retire" everywhere** (E4, E5, E7c, C4, S7, T2). *Why:* a verb is only clear if it is the same in the whole product.
+- Full-width day and time options were first added only to E4; we **applied them to E6 and E7c too**, and added **modality** to E4 and to the tutor's availability (T3). *Why:* the student should choose a time the same way on every screen, and tutors must be able to say which modalities they offer.
+- We **rejected removing "Open to other students" from E7c.** *Why:* other students only see the topic of the meeting, not that the director referred the student.
+- We **rejected red buttons for destructive actions** in dialogs. *Why:* CIMA avoids alarm colors, and the dialogs already state the consequence.
+- We **rejected privacy notes on E1 and E8.** *Why:* they are the kind of repeated reminders we had already removed.
