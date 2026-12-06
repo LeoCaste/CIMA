@@ -97,7 +97,7 @@ Every change was proposed first and applied in Figma only after the team approve
 The review produced a catalog of proposed changes. We applied the accepted ones on a copy of the screens, checked them as a team, and only then moved them to the final screens.
 
 **Accepted**
-- **A "Meetings" tab** in the student's bottom navigation, with the profile opened from the avatar. *Why:* students had no way back to a request they had sent.
+- **A "Meetings" tab** in the student's bottom navigation. *Why:* students had no way back to a request they had sent.
 - **One filtering mechanism in Suggestions (D1)**: status filters with counts, search by name and a subject selector. *Why:* two controls filtered by subject, and incomplete-data cases appeared twice.
 - **Grades labeled by evaluation and the whole subject card opening the detail (E1).** *Why:* grades could not be read without opening the detail, and each card repeated two buttons.
 - **The chosen day and time inside the request button (E4, E7c).** *Why:* the selection stays visible at the moment of confirming, with one less line to read.
@@ -108,6 +108,7 @@ The review produced a catalog of proposed changes. We applied the accepted ones 
 - The review proposed a different color for each Follow-up status group; after the first version, "waiting" and "closed" looked almost the same, so we **used sand for "waiting"**. *Why:* sand already means "waiting for someone else" in our usage guide.
 - The review proposed renaming "Cancel request" only in the dialog; we used **"retire" everywhere** (E4, E5, E7c, C4, S7, T2). *Why:* a verb is only clear if it is the same in the whole product.
 - Full-width day and time options were first added only to E4; we **applied them to E6 and E7c too**, and added **modality** to E4 and to the tutor's availability (T3). *Why:* the student should choose a time the same way on every screen, and tutors must be able to say which modalities they offer.
+- The review proposed moving the student's profile to an avatar to make room for "Meetings"; we tested it and **kept Profile as a fifth tab, without an avatar**. *Why:* the tutor has Profile in the bar, so for someone with both roles the profile would change place.
 - We **rejected removing "Open to other students" from E7c.** *Why:* other students only see the topic of the meeting, not that the director referred the student.
 - We **rejected red buttons for destructive actions** in dialogs. *Why:* CIMA avoids alarm colors, and the dialogs already state the consequence.
 - We **rejected privacy notes on E1 and E8.** *Why:* they are the kind of repeated reminders we had already removed.
