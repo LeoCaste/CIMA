@@ -1,6 +1,6 @@
-# AI Usage Log — CIMA · Milestone 1
+# AI Usage Log — CIMA
 
-This annex declares the AI assistance used in the project, as required by the course's AI usage policy. In Milestone 1, AI assisted the **iteration of the high-fidelity (HD) interfaces**, starting from the low-fi wireframes delivered on 22 October 2026.
+This annex declares the AI assistance used in the project, as required by the course's AI usage policy. In Milestone 1, AI assisted the **iteration of the high-fidelity (HD) interfaces**, starting from the low-fi wireframes delivered on 22 October 2026. After the Milestone 1 review, it assisted the **correction of the HD interfaces** requested in the feedback (artifact 8).
 
 For each assisted artifact we record the tool, the general instruction we gave, and what we accepted and corrected, with the reason.
 
@@ -11,6 +11,7 @@ For each assisted artifact we record the tool, the general instruction we gave, 
 | Tool | What we used it for |
 | --- | --- |
 | **Claude** with the official **Figma connector** | Building the HD screens in our Figma file and applying the changes we approved. |
+| **Claude with a built-in browser** | Measuring the colors, borders and type of a reference website (theirstack.com) that the team proposed as a model. |
 | **Claude design skills:** `design-critique`, `accessibility-review`, `ux-copy`, `design-system`, `frontend-design` | Reviewing the HD screens: usability and hierarchy, WCAG accessibility, interface text, consistency of components and tokens, and visual direction. Their findings were proposals; we decided which ones to apply. |
 
 Every change was proposed first and applied in Figma only after the team approved it.
@@ -26,6 +27,7 @@ Every change was proposed first and applied in Figma only after the team approve
 | 5. Navigable prototype | All HD screens | Connect every screen in scope into a prototype that covers the primary flow and both secondary flows. |
 | 6. Visual system | Palette, components, tokens | Define a formal, non-alarming visual system on Material 3 and keep it consistent across all screens. |
 | 7. Review against the Laws of UX | D1, D2, D4, E1, E4–E8, T2, T3, C4, S7 | Evaluate the HD screens against the Laws of UX, propose the changes worth making, and show them on a copy of the screens before deciding. |
+| 8. Corrections after the Milestone 1 review | All HD screens, navigation components, color variables, text styles | Critique the screens against the review (navigation bar out of place, "wireframe with green", text and component contrast), propose fixes with measured contrast, and test them on a copy of the screens before applying them. |
 
 ---
 
@@ -112,3 +114,24 @@ The review produced a catalog of proposed changes. We applied the accepted ones 
 - We **rejected removing "Open to other students" from E7c.** *Why:* other students only see the topic of the meeting, not that the director referred the student.
 - We **rejected red buttons for destructive actions** in dialogs. *Why:* CIMA avoids alarm colors, and the dialogs already state the consequence.
 - We **rejected privacy notes on E1 and E8.** *Why:* they are the kind of repeated reminders we had already removed.
+
+### 8. Corrections after the Milestone 1 review (all HD screens)
+
+The review said the navigation bar felt out of place, the app looked like a wireframe with green, and text and component contrast had to improve. We asked for a critique of the screens first, measured on the exported images, and tried every change on a copy of the screens before applying it.
+
+**Accepted**
+- **Navigation rebuilt as CIMA components** (bottom bar and side panel), with a filled green indicator on the active item. *Why:* the old indicator had a 1.05:1 contrast, so the current section could not be seen.
+- **Courses (Ramos) replacing Home and Support** in the student's bar. *Why:* support was already reached from each subject, and four tabs are easier to scan than five.
+- **Neutral grays with no tint and one saturated green (`#296557`)**, taken from how theirstack.com uses its green. *Why:* the reference showed that pure grays make a single green read as a brand color instead of a gray-green.
+- **Colors with meaning**: a status scale (amber, green, gray, neutral), violet for context, an evidence indicator for the director and a color for each person's avatar. *Why:* color now carries information, so the screens are no longer only white and green.
+- **Outlined secondary buttons** using the real Material 3 component instead of tonal buttons with borders added by hand. *Why:* the tonal buttons had a 1.22:1 contrast with the card, and a real component is easier to maintain.
+- **One set of CIMA text styles with three weights**, replacing two parallel systems. *Why:* 29 % of the texts were not linked to a style, and titles mixed weights.
+
+**Corrected**
+- The first proposal tinted all surfaces with sage; we found it **"too green"** and asked for neutral grays instead. *Why:* the problem was how little color carried meaning, not the amount of green.
+- Three navigation styles were tested: dark green, white with a border, and sand. We **rejected all three** and asked to look at a reference site. *Why:* none had its own identity, and sand looked the worst.
+- Three alternative palettes (pine, plum, ink) were proposed; we **kept our green** and added colors with meaning instead. *Why:* changing the family again would not fix what the review pointed out.
+- We tested **the leaf green of another app as the brand color**; we **kept `#296557`** and used the leaf green **only for one avatar**. *Why:* the difference was subtle, and the tutor's avatar should not share the app's color.
+- We tested **straighter corners on every component** and **went back to rounded shapes**. *Why:* the straighter shapes looked sharper but colder, and rounded shapes keep CIMA friendly.
+- The navigation components first had decorative variants (dark and sand); we **deleted the unused variants and test pages**. *Why:* only what the screens use should stay in the file.
+

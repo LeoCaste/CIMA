@@ -4,7 +4,7 @@ An empathetic, privacy-first Early Warning System for academic risk management w
 
 **Universidad de La Frontera · December 2026**
 
-**Links:** [Figma file](https://www.figma.com/design/YpZ6V9DTizmdQKXiYsQVcw) · [Navigable prototype](https://www.figma.com/proto/YpZ6V9DTizmdQKXiYsQVcw?node-id=64-100&starting-point-node-id=64%3A100) · [HD interfaces (PDF)](files/mockups/CIMA_HD_interfaces.pdf)
+**Links:** [Figma file](https://www.figma.com/design/YpZ6V9DTizmdQKXiYsQVcw) · [Navigable prototype](https://www.figma.com/proto/YpZ6V9DTizmdQKXiYsQVcw?node-id=64-100&starting-point-node-id=64%3A100) · [HD interfaces (PDF)](files/mockups_v2/CIMA_HD_interfaces.pdf)
 
 ---
 
@@ -35,6 +35,7 @@ An empathetic, privacy-first Early Warning System for academic risk management w
   - [7.3. High-Fidelity Interfaces](#73-high-fidelity-interfaces)
   - [7.4. Confirmations and Feedback](#74-confirmations-and-feedback)
   - [7.5. Navigable Prototype](#75-navigable-prototype)
+  - [7.6. Changes after Milestone 1 Feedback](#76-changes-after-milestone-1-feedback)
 - [8. AI Usage Log](#8-ai-usage-log)
 
 > The artifacts above follow the five layers of Jesse James Garrett's
@@ -309,16 +310,31 @@ Each board shows one key flow across the three stages, with the key reasons for 
 
 ### 7.2. Visual System
 
-The screens use the official **Material 3 Design Kit** for Figma, so buttons, fields, navigation, dialogs and snackbars are community components with their standard states. Text uses Roboto with the Material 3 type scale.
+The screens use the official **Material 3 Design Kit** for Figma, so buttons, fields, dialogs and snackbars are community components with their standard states. Navigation, tags, avatars and the evidence indicator are CIMA's own components, built on the same tokens.
 
-* **Color:** a calm sage-and-sand palette taken from Adobe Color, on near-white backgrounds. Sage marks actions and sand marks neutral information; no screen uses red or warning colors for a student's situation.
-* **Contrast:** all text meets WCAG 2.1 AA (4.5:1 or higher).
+* **Color:** neutral grays with no tint (`#FAFAFA` background, white cards, `#171717` headings, `#525252` secondary text) and **one green, `#296557`**, reserved for actions, the active section and "in progress" states. Because the grays are pure, the green reads as a color instead of blending into them.
+* **Colors with meaning:** status tags follow one scale.
+  * Amber: needs attention ("No reply", "Pending").
+  * Green: in progress.
+  * Gray: closed.
+  * Neutral: plain information (dates, modality, "Sent").
+  * Violet: context ("You teach this course").
+  * No screen uses red for a student's situation.
+* **Evidence indicator:** three segments plus a label ("consistent", "partial", "incomplete data") show how consistent the data behind a suggestion is. It describes the data, not the student, and only the director sees it.
+* **Avatars:** each person keeps a color of their own (violet, light blue, pink, sand, leaf green), as if they had chosen it. No avatar uses the brand green or the amber of "needs attention".
+* **Typography:** Roboto with the Material 3 scale and three weights:
+  * Regular for text.
+  * Medium for labels and buttons.
+  * Semibold for titles and the selected item.
+  * Every text is linked to a CIMA text style.
+* **Shape:** rounded buttons and cards keep the friendly tone the product needs.
+* **Contrast:** text meets WCAG 2.1 AA (4.5:1 or higher), and the boundaries of fields, outlined buttons and the active navigation item reach at least 3:1.
 * **Platforms:** desktop for the director (1440 × 1024) and mobile for students and tutors (412 × 917).
 
 ### 7.3. High-Fidelity Interfaces
 
 **Figma file:** [CIMA — Interfaces HD](https://www.figma.com/design/YpZ6V9DTizmdQKXiYsQVcw)
-**PDF:** [CIMA — HD interfaces (PDF)](files/mockups/CIMA_HD_interfaces.pdf)
+**PDF:** [CIMA — HD interfaces (PDF)](files/mockups_v2/CIMA_HD_interfaces.pdf)
 
 #### Academic Director (desktop) — primary flow
 
@@ -331,23 +347,25 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
 | D5 | Office-hours agenda | Weekly slots; after the conversation, record the agreed support (tutor or PAAU) and send it as a proposal. |
 
 <p>
-  <img src="files/mockups/d1_contact-suggestions.png" alt="D1 Contact suggestions" width="49%">
-  <img src="files/mockups/d2_case-review.png" alt="D2 Case review" width="49%">
-  <img src="files/mockups/d2b_case-review-reason.png" alt="D2b Case review — reason chosen" width="49%">
-  <img src="files/mockups/d3_write-message.png" alt="D3 Write message" width="49%">
-  <img src="files/mockups/d4_follow-up.png" alt="D4 Follow-up" width="49%">
-  <img src="files/mockups/d5_office-hours.png" alt="D5 Office-hours agenda" width="49%">
+  <img src="files/mockups_v2/d1_contact-suggestions.png" alt="D1 Contact suggestions" width="49%">
+  <img src="files/mockups_v2/d2_case-review.png" alt="D2 Case review" width="49%">
+  <img src="files/mockups_v2/d2b_case-review-reason.png" alt="D2b Case review — reason chosen" width="49%">
+  <img src="files/mockups_v2/d3_write-message.png" alt="D3 Write message" width="49%">
+  <img src="files/mockups_v2/d4_follow-up.png" alt="D4 Follow-up" width="49%">
+  <img src="files/mockups_v2/d5_office-hours.png" alt="D5 Office-hours agenda" width="49%">
 </p>
 
 #### Access and Student (mobile) — secondary flow 1
+
+The student's bottom navigation has four tabs: **Courses** (*Ramos*: the student's subjects and the support for each one), **Messages**, **Meetings** and **Profile**.
 
 | ID | Screen | Purpose |
 |---|---|---|
 | G1 | Sign in | Institutional account. |
 | G2 | Role selector | For users who are both student and tutor. |
-| E1 | My subjects | Own grades, labeled by evaluation, and attendance; each card opens the subject detail; find support for each subject. |
+| E1 | My subjects (Courses tab) | Own grades, labeled by evaluation, and attendance; each card opens the subject detail; find support for each subject. |
 | E2 | Subject detail | Grades, attendance and submissions. |
-| E3 | Support for the subject | Peer tutors of the program and the PAAU card. |
+| E3 | Support for the subject | Peer tutors of the program and the PAAU card, opened from each subject. |
 | E4 | Request a meeting | Topic, day, time and modality; option to open the meeting to other students. |
 | E5 / E5b | My meetings | Pending requests and upcoming meetings, from the Meetings tab; past meetings with optional feedback. |
 | E6 | Director's message | Private message with three replies: see support, talk with the director, or "not now". |
@@ -356,23 +374,23 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
 | E8 | Profile | Personal information and notifications. |
 
 <p>
-  <img src="files/mockups/g1_sign-in.png" alt="G1 Sign in" width="24%">
-  <img src="files/mockups/g2_role-selector.png" alt="G2 Role selector" width="24%">
-  <img src="files/mockups/e1_my-subjects.png" alt="E1 My subjects" width="24%">
-  <img src="files/mockups/e2_subject-detail.png" alt="E2 Subject detail" width="24%">
+  <img src="files/mockups_v2/g1_sign-in.png" alt="G1 Sign in" width="24%">
+  <img src="files/mockups_v2/g2_role-selector.png" alt="G2 Role selector" width="24%">
+  <img src="files/mockups_v2/e1_my-subjects.png" alt="E1 My subjects" width="24%">
+  <img src="files/mockups_v2/e2_subject-detail.png" alt="E2 Subject detail" width="24%">
 </p>
 <p>
-  <img src="files/mockups/e3_subject-support.png" alt="E3 Support for the subject" width="24%">
-  <img src="files/mockups/e4_request-meeting.png" alt="E4 Request a meeting" width="24%">
-  <img src="files/mockups/e5_my-meetings.png" alt="E5 My meetings" width="24%">
-  <img src="files/mockups/e5b_my-meetings-past.png" alt="E5b Past meetings" width="24%">
+  <img src="files/mockups_v2/e3_subject-support.png" alt="E3 Support for the subject" width="24%">
+  <img src="files/mockups_v2/e4_request-meeting.png" alt="E4 Request a meeting" width="24%">
+  <img src="files/mockups_v2/e5_my-meetings.png" alt="E5 My meetings" width="24%">
+  <img src="files/mockups_v2/e5b_my-meetings-past.png" alt="E5b Past meetings" width="24%">
 </p>
 <p>
-  <img src="files/mockups/e6_director-message.png" alt="E6 Director's message" width="24%">
-  <img src="files/mockups/e7_proposal-tutor.png" alt="E7 Proposal — tutor" width="24%">
-  <img src="files/mockups/e7b_proposal-paau.png" alt="E7b Proposal — PAAU" width="24%">
-  <img src="files/mockups/e7c_propose-another-time.png" alt="E7c Propose another time" width="24%">
-  <img src="files/mockups/e8_student-profile.png" alt="E8 Profile" width="24%">
+  <img src="files/mockups_v2/e6_director-message.png" alt="E6 Director's message" width="24%">
+  <img src="files/mockups_v2/e7_proposal-tutor.png" alt="E7 Proposal — tutor" width="24%">
+  <img src="files/mockups_v2/e7b_proposal-paau.png" alt="E7b Proposal — PAAU" width="24%">
+  <img src="files/mockups_v2/e7c_propose-another-time.png" alt="E7c Propose another time" width="24%">
+  <img src="files/mockups_v2/e8_student-profile.png" alt="E8 Profile" width="24%">
 </p>
 
 #### Peer Tutor (mobile) — secondary flow 2
@@ -385,10 +403,10 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
 | T4 | Profile | Personal information, notifications and switch to the student view. |
 
 <p>
-  <img src="files/mockups/t1_tutor-meetings.png" alt="T1 My meetings" width="24%">
-  <img src="files/mockups/t2_meeting-detail.png" alt="T2 Meeting detail" width="24%">
-  <img src="files/mockups/t3_availability.png" alt="T3 My availability" width="24%">
-  <img src="files/mockups/t4_tutor-profile.png" alt="T4 Profile" width="24%">
+  <img src="files/mockups_v2/t1_tutor-meetings.png" alt="T1 My meetings" width="24%">
+  <img src="files/mockups_v2/t2_meeting-detail.png" alt="T2 Meeting detail" width="24%">
+  <img src="files/mockups_v2/t3_availability.png" alt="T3 My availability" width="24%">
+  <img src="files/mockups_v2/t4_tutor-profile.png" alt="T4 Profile" width="24%">
 </p>
 
 ### 7.4. Confirmations and Feedback
@@ -412,6 +430,43 @@ The prototype covers every screen in scope and has five starting points:
 5. **Peer Tutor:** my meetings → meeting detail; availability and profile from the bottom navigation.
 
 Links to the external PAAU site are not connected in the prototype.
+
+
+### 7.6. Changes after Milestone 1 Feedback
+
+The Milestone 1 review pointed out four issues:
+* The navigation bar felt out of place.
+* The app looked like a wireframe with some green.
+* Some text and components lacked contrast.
+* Designing for two platforms means more work.
+
+We measured each point on the exported screens before changing anything.
+
+The corrected screens are in `files/mockups_v2/` (HD screens, `feedback/` for dialogs and snackbars, and the updated PDF). The Milestone 1 originals stay in `files/mockups/` so the before and after can be compared.
+
+| Feedback | What we changed | Screens | Why |
+|---|---|---|---|
+| The navigation bar felt out of place | The bottom bar and the side panel were rebuilt as CIMA components. Both are white with a thin border, and the active item has a filled green indicator, a white icon and a semibold label. | All | The old bar was a gray band taken from the kit, and the active indicator had a 1.05:1 contrast with it, so it was impossible to tell which section was open. |
+| The student's bar had five tabs | **Home** and **Support** were merged into **Courses**, which leaves four tabs: Courses, Messages, Meetings and Profile. | E1–E8 | Support was already reached from each subject card, so the two tabs overlapped. |
+| The app looked like a wireframe with green | Neutral grays with no tint, plus one saturated green used only for actions, the active section and "in progress". Status tags gained colors with meaning, cases show an evidence indicator, and each person has an avatar color. | All | Less than 1.3 % of the pixels had any color, and the greenish grays made the sage blend into the background. A first attempt with green-tinted surfaces looked "too green", and a sand navigation looked worse. |
+| Text and component contrast | Secondary text went from `#868686` (3.64:1) to `#525252` (7.8:1). Secondary actions became outlined buttons. Field and button borders went to `#8A8A8A` (3.45:1). | All | Tonal buttons and gray chips had a 1.22:1 contrast with the card, and their shape could not be seen, especially when printed. |
+| Typography (our own review) | Two parallel type systems were merged into one set of CIMA text styles, with three weights. Grade labels went from 11 to 12 px. | All | Titles mixed regular and semibold weights, and 29 % of the texts were not linked to any style. |
+| Two platforms mean more work | We kept both platforms because each role uses one: the director works on desktop, and students and tutors on mobile. The AI feature, its error screens and the live demo of Milestone 2 live on the director's desktop flow. Mobile only received the corrections above. | — | Removing a platform would remove a role and break the contact points between roles. The colors and components are shared, so each correction was made once for both platforms. |
+
+**Before and after**
+
+![Review a case, director: before and after the review](files/mockups_v2/evolution/evolution_milestone1-review_director.png)
+
+![Student navigation: before and after the review](files/mockups_v2/evolution/evolution_milestone1-review_student-nav.png)
+
+**What improved**
+
+| Element | Before | After |
+|---|---|---|
+| Active item in the navigation | Almost invisible | Clearly marked |
+| Secondary buttons | Hard to tell from the card | Outlined, easy to spot |
+| Secondary text | Too light | Darker and easier to read |
+| Field borders | Faint | Visible |
 
 ---
 
