@@ -1,6 +1,6 @@
 # AI Usage Log — CIMA
 
-This annex declares the AI assistance used in the project, as required by the course's AI usage policy. In Milestone 1, AI assisted the **iteration of the high-fidelity (HD) interfaces**, starting from the low-fi wireframes delivered on 22 October 2026. After the Milestone 1 review, it assisted the **correction of the HD interfaces** requested in the feedback (artifact 8).
+This annex declares the AI assistance used in the project, as required by the course's AI usage policy. In Milestone 1, AI assisted the **iteration of the high-fidelity (HD) interfaces**, starting from the low-fi wireframes delivered on 22 October 2026. After the Milestone 1 review, it assisted the **correction of the HD interfaces** requested in the feedback (artifact 8). In Milestone 2, it assisted the **design of the AI feature's screens** and the **corrections from the heuristic evaluation** (artifact 9).
 
 For each assisted artifact we record the tool, the general instruction we gave, and what we accepted and corrected, with the reason.
 
@@ -28,6 +28,7 @@ Every change was proposed first and applied in Figma only after the team approve
 | 6. Visual system | Palette, components, tokens | Define a formal, non-alarming visual system on Material 3 and keep it consistent across all screens. |
 | 7. Review against the Laws of UX | D1, D2, D4, E1, E4–E8, T2, T3, C4, S7 | Evaluate the HD screens against the Laws of UX, propose the changes worth making, and show them on a copy of the screens before deciding. |
 | 8. Corrections after the Milestone 1 review | All HD screens, navigation components, color variables, text styles | Critique the screens against the review (navigation bar out of place, "wireframe with green", text and component contrast), propose fixes with measured contrast, and test them on a copy of the screens before applying them. |
+| 9. Human-AI layer and evaluation (Milestone 2) | D3-IA0–IA4, D3-E1–E4, D6, menu, D1b, D5/D5b, E9, E3b, T1, C1–C5, flows page; heuristic response | Design the screens of the AI feature the team chose (assisted draft), with its error states and the changes from the team's self-audit; process the peer heuristic evaluation and propose corrections for the team to select; review all screens for consistency before exporting. |
 
 ---
 
@@ -134,4 +135,33 @@ The review said the navigation bar felt out of place, the app looked like a wire
 - We tested **the leaf green of another app as the brand color**; we **kept `#296557`** and used the leaf green **only for one avatar**. *Why:* the difference was subtle, and the tutor's avatar should not share the app's color.
 - We tested **straighter corners on every component** and **went back to rounded shapes**. *Why:* the straighter shapes looked sharper but colder, and rounded shapes keep CIMA friendly.
 - The navigation components first had decorative variants (dark and sand); we **deleted the unused variants and test pages**. *Why:* only what the screens use should stay in the file.
+
+### 9. Human-AI layer and evaluation (Milestone 2)
+
+We designed the screens of the AI feature on the director's desktop flow and processed the peer heuristic evaluation. Every finding was listed first; only the ones we selected were applied in Figma.
+
+**Accepted**
+- **Alerts raised by a rule, a list of expressions and a date check, not by the model.** *Why:* a model cannot be trusted to catch its own mistakes, and the director needs to know why something was flagged.
+- **Wavy underlines and real buttons in the red and amber alerts.** *Why:* the alerts must be told apart from verified facts without relying on color, and each one needs a clear next action.
+- **A permanent *Ajustes de IA* item in the side panel, with a switch to turn automatic drafts off (D3-IA0).** *Why:* the director must be able to work without the AI; the self-audit found no global control (G17).
+- **From the self-audit:** a state for partial evidence (D3-IA4), the list of what the draft uses in D6, and *Deshacer último ajuste*. *Why:* they close the high-priority gaps (G10, G1, G6, G9) that could let a wrong fact or a lost edit reach the student.
+- **From the heuristic evaluation:** a weekly calendar in D5, an inbox for the student (E9), *Rechazar* with *Deshacer*, and the evidence tooltip. *Why:* they answered findings that the team considered valid on the current screens.
+- **A consistency review before exporting:** names, dates and slots aligned across screens, broken or missing prototype links fixed, and texts moved to the CIMA styles. *Why:* the storyline is read across screens, and a contacted student could not appear as a new suggestion.
+- **Keyboard triggers in the Figma prototype** to show each AI state on demand. *Why:* the simulated AI can be shown live without building the model.
+- **A final copy review of every screen:** 13 changes that remove lines repeating what the screen already says (the hint under *Motivo* in D2, the counter in D4, *"Corrígelo para poder enviar"* in D3-E1) and give each thing one name (*Tono revisado*, *Inscribirte en PAAU*, *Tutorías PAAU*). *Why:* a repeated line competes with the action it explains, and two names for one thing make people wonder whether they are different.
+- **"Asignatura" on every screen instead of "ramo".** *Why:* the interface used both words for the same thing; *asignatura* is the official term and was already in E1. *Curso* was discarded because CIMA already uses it for the year of study (*"cursos superiores"*).
+- **Outlined buttons bound to the theme's outline token, and the actions of the AI alerts in the alert's own color.** *Why:* the kit's light border was about 1.5:1 and did not read as a button on gray panels; in D3-E1 the recommended action looked weaker than the secondary ones.
+
+**Corrected**
+- The first proposal put four buttons over the draft; we **reduced them to a menu (*Ajustar borrador*) and one button (*Usar plantilla base*)**, and kept the student options in the left column. *Why:* four buttons competed with the message itself.
+- The status line said *"4 datos verificados"*; we changed it to **"coinciden con el registro"**. *Why:* "verified" read as a guarantee, and the field label explaining the underline was too technical.
+- We decided that **keeping a flagged phrase needs no confirmation** and that **facts edited by the director are not checked again**. *Why:* the warning already did its job, and the director knows what he changed.
+- Three versions of the side panel were tested; we chose **version 3c** and removed the thin divider lines. *Why:* the section titles alone were enough to group the items.
+- We **kept no AI disclosure to the student**, and added a question to the evaluation plan to test that decision. *Why:* the director reviews, signs and sends every message; telling a student in a sensitive moment could make it feel automated.
+- A reminder that the draft learns from edits (G16) was **tested and discarded**, and the guideline was declared Partial. *Why:* the switch is already named *"Aprender de mis ediciones"*, and repeating it on every message added noise.
+- A week selector in E4 was tested in two versions and **discarded**. *Why:* the original screen already worked for the example, and the team preferred not to keep iterating on it.
+- Five findings of the heuristic evaluation were **not applied** and are justified in the response document. *Why:* actions stay next to the object they affect, color carries meaning in CIMA, and red stays out of the dialogs.
+- A copy of the support screen for POO (E3b) was **added**, but a matching request screen was **not**. *Why:* it would change only the subject's name; the request is shown in the Ecuaciones Diferenciales flow.
+- The example phrase for the amber alert, *"estás en riesgo de reprobar"*, was **replaced with *"te estás quedando atrás en la asignatura"***. *Why:* it was too blunt for a director to write; a well-meant phrase shows better why the check is useful.
+- Disabling *Enviar mensaje* in D3-E2 until the director answers the amber alert was **considered and not applied**. *Why:* the amber check is a suspicion and the director has the last word; only the red alert, which can be checked against the record, blocks sending.
 

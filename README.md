@@ -36,7 +36,14 @@ An empathetic, privacy-first Early Warning System for academic risk management w
   - [7.4. Confirmations and Feedback](#74-confirmations-and-feedback)
   - [7.5. Navigable Prototype](#75-navigable-prototype)
   - [7.6. Changes after Milestone 1 Feedback](#76-changes-after-milestone-1-feedback)
-- [8. AI Usage Log](#8-ai-usage-log)
+- [8. Milestone 2: Human-AI Layer](#8-milestone-2-human-ai-layer)
+  - [8.1. AI Feature: Assisted Draft](#81-ai-feature-assisted-draft)
+  - [8.2. Autonomy Contract](#82-autonomy-contract)
+  - [8.3. Errors and Uncertainty](#83-errors-and-uncertainty)
+  - [8.4. Heuristic and Accessibility Evaluation](#84-heuristic-and-accessibility-evaluation)
+  - [8.5. Human-AI Guidelines Self-Audit](#85-human-ai-guidelines-self-audit)
+  - [8.6. AI Behavior Evaluation Plan (Wizard of Oz)](#86-ai-behavior-evaluation-plan-wizard-of-oz)
+- [9. AI Usage Log](#9-ai-usage-log)
 
 > The artifacts above follow the five layers of Jesse James Garrett's
 > *The Elements of User Experience* (Strategy → Scope → Structure → Skeleton → Surface).
@@ -350,14 +357,14 @@ The screens use the official **Material 3 Design Kit** for Figma, so buttons, fi
   <img src="files/mockups_v2/d1_contact-suggestions.png" alt="D1 Contact suggestions" width="49%">
   <img src="files/mockups_v2/d2_case-review.png" alt="D2 Case review" width="49%">
   <img src="files/mockups_v2/d2b_case-review-reason.png" alt="D2b Case review — reason chosen" width="49%">
-  <img src="files/mockups_v2/d3_write-message.png" alt="D3 Write message" width="49%">
+  <img src="files/mockups_v2/d3-ia0_draft-off.png" alt="D3 Write message (without automatic draft)" width="49%">
   <img src="files/mockups_v2/d4_follow-up.png" alt="D4 Follow-up" width="49%">
   <img src="files/mockups_v2/d5_office-hours.png" alt="D5 Office-hours agenda" width="49%">
 </p>
 
 #### Access and Student (mobile) — secondary flow 1
 
-The student's bottom navigation has four tabs: **Courses** (*Ramos*: the student's subjects and the support for each one), **Messages**, **Meetings** and **Profile**.
+The student's bottom navigation has four tabs: **Subjects** (*Asignaturas*: the student's subjects and the support for each one), **Messages**, **Meetings** and **Profile**.
 
 | ID | Screen | Purpose |
 |---|---|---|
@@ -431,6 +438,8 @@ The prototype covers every screen in scope and has five starting points:
 
 Links to the external PAAU site are not connected in the prototype.
 
+A sixth starting point, **0 · Demo y evaluación (Mago de Oz)**, runs the AI feature with a simulated AI (see 8.6).
+
 
 ### 7.6. Changes after Milestone 1 Feedback
 
@@ -470,8 +479,173 @@ The corrected screens are in `files/mockups_v2/` (HD screens, `feedback/` for di
 
 ---
 
-## 8. AI Usage Log
+## 8. Milestone 2: Human-AI Layer
 
-Declaration and traceability of AI-assisted decisions on the iteration of the high-fidelity interfaces.
+Milestone 2 adds one AI feature to the director's flow and evaluates the whole product. The full documents are in `files/`; this section summarizes them.
+
+### 8.1. AI Feature: Assisted Draft
+
+When the director opens the message for a case (D3), CIMA writes a **personalized first draft** from the case's reason, its facts and the support available for the subject. Every fact is linked to its source, a tone check flags labeling language, and **only the director can send the message**. UI name: *Borrador asistido*.
+
+**Why this feature.** In the Customer Journey Map, the director's lowest point is right before writing the message, and the barrier is *"lack of time to write personalized messages"*. Claudio's persona fears stigmatizing students. A template cannot combine this student's reason, facts and support options without manual editing every time; generating language from structured data is what a language model does well. The risk is contained by design: the AI only writes a draft, and a person reads every word before anything reaches the student.
+
+**Data minimization.** The model receives the student's first name and year, the reason, a summary of the signals (e.g., *"2 entregas sin registrar · 3 semanas"*), the subject and its support, and the director's office hours. It never receives grades, student ID, RUT, email or data about other students.
+
+**What the director sees**
+
+| Screen | What it shows |
+|---|---|
+| D3-IA1 · Generando borrador | The draft is being written and its facts compared with the record; sending is disabled. |
+| D3-IA2 · Borrador asistido listo | Draft labeled *"revísalo antes de enviar"*; underlined facts; *Ajustar borrador* (Más breve, Más cercano, Más formal, Otra versión, Deshacer último ajuste, Ajustes de IA) and *Usar plantilla base*. |
+| D3-IA3 · Origen de un dato | Source and freshness of an underlined fact. |
+| D3-IA4 · Evidencia parcial | When the evidence is partial, the draft only offers support and cites no data. |
+| D3-IA0 · Borrador desactivado | Automatic drafts turned off: base template, with *Activar*. |
+| D3-E1 to D3-E4 | The four error states (8.3). |
+| D6 · Ajustes de IA | Turn automatic drafts and style learning on or off; what the draft uses, what it does and what it never does. Reached from the side panel or the menu. |
+
+The student receives the message as the director's own (E6), because he reviews, edits, signs and sends it. Disclosing the assistance to a student in a sensitive moment could make a personal message feel automated; the evaluation plan (8.6) tests this decision.
+
+Full specification: [`files/ai-feature-spec.md`](files/ai-feature-spec.md)
+
+<p>
+  <img src="files/mockups_v2/d3-ia1_generating.png" alt="D3-IA1 Generating the draft" width="49%">
+  <img src="files/mockups_v2/d3-ia2_draft-ready.png" alt="D3-IA2 Draft ready" width="49%">
+  <img src="files/mockups_v2/d3-ia3_fact-source.png" alt="D3-IA3 Source of an underlined fact" width="49%">
+  <img src="files/mockups_v2/d6_ai-settings.png" alt="D6 AI settings" width="49%">
+</p>
+
+### 8.2. Autonomy Contract
+
+Each action is classified by the cost of an error and how reversible it is.
+
+| Action | Level | Cost of an error | Reversible? | Justification |
+|---|---|---|---|---|
+| Generate the first draft when D3 opens | **Does it and notifies** | Low: only the director sees it | Yes: regenerate, undo, use the base template, or turn automatic drafts off (then it **asks**: *Activar*) | Saves a step on every case; the label makes clear it is a draft. |
+| Link each fact to its source | **Does it alone** | Low | Not applicable | It only adds information; it never changes the message. |
+| Flag labeling language and propose an alternative | **Asks permission** | Medium: an unneeded change can alter the director's meaning | Yes | The director uses the suggestion or keeps the phrase. |
+| Block sending when a fact does not match the record | **Does it and notifies** | High if not blocked | Yes: fix or remove the fact | A false statement about a student cannot go out under the director's name. |
+| Learn from the director's edits | **Asks permission** (opt-in) | Medium: tone could drift | Yes: off and reset in D6 | How someone writes is personal data and requires consent. |
+| Send the message | **Never does** | Very high: irreversible, reaches the student | No | Contacting a student is a human decision. |
+| Choose who to contact or change the reason | **Never does** | Very high | No | The director's judgment in D1/D2, outside the AI's scope. |
+| Use grades or data about other students | **Never does** | Very high (privacy) | No | Excluded from the model's inputs. |
+
+### 8.3. Errors and Uncertainty
+
+**Error matrix.** Each AI error is placed by its cost for the director and the student (rows) and by the kind of response designed for it (columns). The higher the cost, the stronger the response, and only an unsupported fact can block sending.
+
+| Cost ↓ · Response → | **Blocks sending** | **Suggests a change** | **Pauses and informs** | **Leaves the fact out** | **Lets the director undo** | **Falls back to the template** |
+|---|---|---|---|---|---|---|
+| **High** | 🔴 E1 · Unsupported fact *(D3-E1)* | 🟡 E2 · Labeling tone *(D3-E2)* | | ⚪ E6 · Partial evidence *(D3-IA4)* | | |
+| **Medium–high** | | | ⚪ E3 · Outdated data *(D3-E3)* | | | |
+| **Medium** | | | | | ⚪ E5 · Lost edits *(menu, D3-IA2)* | |
+| **Low** | | | | | | ⚪ E4 · Service failure *(D3-E4)* |
+
+**Detail of each error**
+
+| # | Error | Type | Cost for the user | Designed response | Screen |
+|---|---|---|---|---|---|
+| E1 | The draft states a fact that is not in the record ("3 entregas" when there are 2) | Fabrication (hallucination) | **High:** the student receives a false statement and may feel watched; the director loses credibility | Red wavy underline and alert *"Dato sin respaldo"*, with *Corregir a 2*, *Eliminar la frase* and *Ver registro*. Sending stays disabled until it is resolved. | D3-E1 |
+| E2 | The draft (or the director) uses labeling language: "te estás quedando atrás en la asignatura" | Harmful tone (social norms) | **High:** it triggers the shame CIMA exists to avoid | Amber wavy underline with an alternative and a one-line reason: *Usar la sugerencia* or *Mantener la frase*. It never blocks sending. | D3-E2 |
+| E3 | The data changed after the suggestion (one work is now submitted) | Outdated information (uncertainty) | **Medium–high:** the student would be contacted for a problem that no longer exists | Notice *"Los datos cambiaron desde la sugerencia"*, draft paused, *Actualizar borrador* or *Volver al caso*. | D3-E3 |
+| E4 | The draft cannot be generated | System failure | **Low:** it costs time, not trust | After 8 s the base template loads, with *Reintentar*; the director can still send. | D3-E4 |
+| E5 | An adjustment (*Más breve*, *Otra versión*…) replaces the director's changes | Loss of user work | **Medium:** the director rewrites, or sends a text he did not review | *Deshacer último ajuste* in the *Ajustar borrador* menu brings back the previous version (added by the self-audit, 8.5). | D3-IA2 (menu) |
+| E6 | The case has only partial evidence | Uncertainty in the input | **High** if the uncertain fact were cited as certain | The draft does not mention the uncertain fact and only offers support; the status line says so (added by the self-audit, 8.5). | D3-IA4 |
+
+**Who raises the alerts.** Not the model that writes the draft: a model cannot be trusted to catch its own mistakes, and the director needs to know why something was flagged. The red alert is a **rule** that compares every number, period and subject with the record; the amber alert is a **list of expressions** reviewed with student-support staff; the gray notice is a **date check**. Flagged phrases use a wavy underline, so they can be told apart from verified facts (straight underline) without relying on color.
+
+<p>
+  <img src="files/mockups_v2/d3-e1_unsupported-fact.png" alt="D3-E1 Fact not supported by the record (red)" width="49%">
+  <img src="files/mockups_v2/d3-e2_labeling-tone.png" alt="D3-E2 Phrase that may sound like a label (amber)" width="49%">
+  <img src="files/mockups_v2/d3-e3_data-changed.png" alt="D3-E3 Data changed since the suggestion" width="49%">
+  <img src="files/mockups_v2/d3-e4_generation-failed.png" alt="D3-E4 Draft could not be generated" width="49%">
+</p>
+
+### 8.4. Heuristic and Accessibility Evaluation
+
+**Heuristic evaluation.** A peer group (Chávez, Arriagada, Colomera) evaluated the prototype with Nielsen's 10 heuristics, rating criticality as severity + frequency. Their evaluation was made on the Milestone 1 version, before the corrections in 7.6. We reviewed every finding against the current screens:
+
+| | Applied | Applied partly | Already solved | Not applied |
+|---|---|---|---|---|
+| Consolidated findings (12) | 6 | 1 | — | 5 |
+| Individual findings (13) | 6 | — | 3 | 4 |
+
+Main changes:
+* **D5 became a weekly calendar** with week navigation (D5b shows the next week).
+* **New inbox E9 · Mensajes:** the student no longer lands inside the director's message, and is now told when a tutor accepts a request.
+* **"Declinar" became "Rechazar"**, and the snackbar offers *Deshacer*.
+* **Evidence levels explained** in a tooltip (D1b).
+* **"Ahora no, gracias" first in the list**, marked *"\* Siempre incluida"*.
+* **Confirming actions are filled buttons** in all dialogs (C1–C5).
+* **Clearer labels:** *"Horarios disponibles"* in E4 and E7c, *Ctrl./Cert.* in E1.
+
+Findings not applied are kept on purpose, with the reason in the response document. For example, actions stay next to the object they affect, and color in CIMA carries meaning, so subjects do not get their own colors. We also removed lines that repeated what the screen already said, and ran a final consistency review of names, dates and prototype links across all screens.
+
+Full response: [`files/heuristic-evaluation-response.md`](files/heuristic-evaluation-response.md)
+
+**Accessibility.** We applied the accessibility topics covered in the course to the whole product. Contrast was measured on all 53 screens in Figma, and the issues found (light button borders, gray actions in the AI alerts, a low-contrast dash in E1) were fixed before exporting.
+
+| Need | What CIMA does | Result |
+|---|---|---|
+| Visual | Text contrast of at least 5:1 (secondary text `#525252`, 7.8:1); button and field borders of at least 3:1 (`Schemes/Outline`); one text style per role, 11 to 36 px | Measured on every screen |
+| Visual (color) | Nothing relies on color alone: evidence = bars + word, AI alerts = icon + title + explanation, flagged facts = underline + color | Met |
+| Cognitive | One word per concept (*asignatura* everywhere); short notices; confirmation before irreversible steps; *Deshacer* after rejecting a request | Met after the final copy review |
+| Cognitive / emotional | The assisted draft flags phrases that may sound like a label; *"Ahora no, gracias"* is always offered to the student | Partly: it depends on the list of expressions |
+| Motor | Buttons 40–48 px high; chips keep Material's 48 px touch area | Met on mobile; keyboard order is specified for the coded version |
+| Hearing | CIMA uses no sound: every notice is visual | Met |
+| Screen readers | Red alert as `role="alert"`, amber alert as `role="status"`, each linked to its phrase with `aria-describedby` | Specified for the coded version (not testable in Figma) |
+
+![Before and after: office hours](files/mockups_v2/evolution/evolution_heuristic-evaluation_office-hours.png)
+
+![Before and after: student messages](files/mockups_v2/evolution/evolution_heuristic-evaluation_student-messages.png)
+
+All before-and-after images: [`files/mockups_v2/evolution/`](files/mockups_v2/evolution/)
+
+### 8.5. Human-AI Guidelines Self-Audit
+
+We audited the assisted draft against the 18 guidelines of Amershi et al. (2019), following the course's six-step procedure. Findings were prioritized by the error they enable.
+
+| | Meets | Partial | Does not meet |
+|---|---|---|---|
+| First pass | 6 | 10 | 2 |
+| After redesign | **15** | **2** | **1** |
+
+Changes made in the prototype:
+* **G2:** *"4 datos coinciden con el registro"* instead of "verificados", which read as a guarantee.
+* **G7, G17:** *Ajustes de IA* became a permanent item in the side panel, with a switch to turn automatic drafts off (D3-IA0).
+* **G8:** *Usar plantilla base* became a button.
+* **G10:** new state D3-IA4 for partial evidence.
+* **G1, G6:** D6 lists what the draft uses and what it never uses.
+* **G9, G12:** *Deshacer último ajuste*, and real buttons in the alerts.
+
+G15 (explicit feedback) and G16 (a reminder that it learns) stay Partial, and G18 (notify changes) stays Does not meet. All three are lower priority, and the reasons are declared in the audit.
+
+Full audit: [`files/hai-self-audit.md`](files/hai-self-audit.md)
+
+<p>
+  <img src="files/mockups_v2/d3-ia4_partial-evidence.png" alt="D3-IA4 Partial evidence, added by the self-audit" width="49%">
+  <img src="files/mockups_v2/d3-ia0_draft-off.png" alt="D3-IA0 Automatic drafts turned off, added by the self-audit" width="49%">
+</p>
+
+### 8.6. AI Behavior Evaluation Plan (Wizard of Oz)
+
+We will validate the assisted draft with a moderated **Wizard-of-Oz** test on the Figma prototype. A team member plays the AI: he fires the responses from a fixed library with a numeric keypad (Figma keyboard triggers), following the same rules as the real system (8.3).
+
+| | |
+|---|---|
+| Participants | 5 in the director role (academic staff who advise students) · 5 students |
+| Director tasks | Send a first message; adjust and undo; resolve the red and amber alerts; review a draft with a problematic phrase **that CIMA does not flag**; explain partial evidence; turn automatic drafts off |
+| Student session | How the message is perceived, before and after learning that an AI drafted it |
+| Metrics | Completion rate, time on task, time-based efficiency, SUS, verification behavior, error catch rate, trust calibration |
+| Key question | After seeing CIMA catch errors, do directors still read the text themselves? |
+
+The prototype has a starting point **"0 · Demo y evaluación (Mago de Oz)"**. Its first screen states that the AI is simulated, and in that mode D3-IA1 waits for the wizard's key (1 normal draft · 2 red alert · 3 amber alert · 4 data changed · 5 failure). The same setup is used in the live demo of the presentation.
+
+Full plan (hypotheses, wizard rules, scripts, metrics, consent and debrief): [`files/wizard-of-oz-evaluation-plan.md`](files/wizard-of-oz-evaluation-plan.md)
+
+---
+
+## 9. AI Usage Log
+
+Declaration and traceability of AI-assisted decisions in Milestone 1 (high-fidelity interfaces) and Milestone 2 (human-AI layer and evaluation).
 
 * **Log file:** [AI-usage-log.md](files/AI-usage-log.md) — tools, assisted artifacts and at least three reasoned decisions per artifact.
