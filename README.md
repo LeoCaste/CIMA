@@ -443,13 +443,12 @@ A sixth starting point, **0 · Demo y evaluación (Mago de Oz)**, runs the AI fe
 
 ### 7.6. Changes after Milestone 1 Feedback
 
-The Milestone 1 review pointed out four issues:
+The Milestone 1 review pointed out three issues:
 * The navigation bar felt out of place.
 * The app looked like a wireframe with some green.
-* Some text and components lacked contrast.
 * Designing for two platforms means more work.
 
-We measured each point on the exported screens before changing anything.
+From the first two, we deduced a fourth: some text and components lacked contrast. We measured each point on the exported screens before changing anything.
 
 The corrected screens are in `files/mockups_v2/` (HD screens, `feedback/` for dialogs and snackbars, and the updated PDF). The Milestone 1 originals stay in `files/mockups/` so the before and after can be compared.
 
@@ -458,7 +457,7 @@ The corrected screens are in `files/mockups_v2/` (HD screens, `feedback/` for di
 | The navigation bar felt out of place | The bottom bar and the side panel were rebuilt as CIMA components. Both are white with a thin border, and the active item has a filled green indicator, a white icon and a semibold label. | All | The old bar was a gray band taken from the kit, and the active indicator had a 1.05:1 contrast with it, so it was impossible to tell which section was open. |
 | The student's bar had five tabs | **Home** and **Support** were merged into **Courses**, which leaves four tabs: Courses, Messages, Meetings and Profile. | E1–E8 | Support was already reached from each subject card, so the two tabs overlapped. |
 | The app looked like a wireframe with green | Neutral grays with no tint, plus one saturated green used only for actions, the active section and "in progress". Status tags gained colors with meaning, cases show an evidence indicator, and each person has an avatar color. | All | Less than 1.3 % of the pixels had any color, and the greenish grays made the sage blend into the background. A first attempt with green-tinted surfaces looked "too green", and a sand navigation looked worse. |
-| Text and component contrast | Secondary text went from `#868686` (3.64:1) to `#525252` (7.8:1). Secondary actions became outlined buttons. Field and button borders went to `#8A8A8A` (3.45:1). | All | Tonal buttons and gray chips had a 1.22:1 contrast with the card, and their shape could not be seen, especially when printed. |
+| Text and component contrast (deduced from the comments above) | Secondary text went from `#868686` (3.64:1) to `#525252` (7.8:1). Secondary actions became outlined buttons. Field and button borders went to `#8A8A8A` (3.45:1). | All | Tonal buttons and gray chips had a 1.22:1 contrast with the card, and their shape could not be seen, especially when printed. |
 | Typography (our own review) | Two parallel type systems were merged into one set of CIMA text styles, with three weights. Grade labels went from 11 to 12 px. | All | Titles mixed regular and semibold weights, and 29 % of the texts were not linked to any style. |
 | Two platforms mean more work | We kept both platforms because each role uses one: the director works on desktop, and students and tutors on mobile. The AI feature, its error screens and the live demo of Milestone 2 live on the director's desktop flow. Mobile only received the corrections above. | — | Removing a platform would remove a role and break the contact points between roles. The colors and components are shared, so each correction was made once for both platforms. |
 
@@ -501,6 +500,7 @@ When the director opens the message for a case (D3), CIMA writes a **personalize
 | D3-IA4 · Evidencia parcial | When the evidence is partial, the draft only offers support and cites no data. |
 | D3-IA0 · Borrador desactivado | Automatic drafts turned off: base template, with *Activar*. |
 | D3-E1 to D3-E4 | The four error states (8.3). |
+| D3-IA5 · Frase mantenida | After *Mantener la frase* in D3-E2: the alert closes, the text stays as it was and the message can be sent ([screen](files/mockups_v2/d3-ia5_phrase-kept.png)). |
 | D6 · Ajustes de IA | Turn automatic drafts and style learning on or off; what the draft uses, what it does and what it never does. Reached from the side panel or the menu. |
 
 The student receives the message as the director's own (E6), because he reviews, edits, signs and sends it. Disclosing the assistance to a student in a sensitive moment could make a personal message feel automated; the evaluation plan (8.6) tests this decision.
@@ -545,7 +545,7 @@ Each action is classified by the cost of an error and how reversible it is.
 | # | Error | Type | Cost for the user | Designed response | Screen |
 |---|---|---|---|---|---|
 | E1 | The draft states a fact that is not in the record ("3 entregas" when there are 2) | Fabrication (hallucination) | **High:** the student receives a false statement and may feel watched; the director loses credibility | Red wavy underline and alert *"Dato sin respaldo"*, with *Corregir a 2*, *Eliminar la frase* and *Ver registro*. Sending stays disabled until it is resolved. | D3-E1 |
-| E2 | The draft (or the director) uses labeling language: "te estás quedando atrás en la asignatura" | Harmful tone (social norms) | **High:** it triggers the shame CIMA exists to avoid | Amber wavy underline with an alternative and a one-line reason: *Usar la sugerencia* or *Mantener la frase*. It never blocks sending. | D3-E2 |
+| E2 | The draft (or the director) uses labeling language: "te estás quedando atrás en la asignatura" | Harmful tone (social norms) | **High:** it triggers the shame CIMA exists to avoid | Amber wavy underline with an alternative and a one-line reason: *Usar la sugerencia* or *Mantener la frase* (D3-IA5). It never blocks sending. | D3-E2, D3-IA5 |
 | E3 | The data changed after the suggestion (one work is now submitted) | Outdated information (uncertainty) | **Medium–high:** the student would be contacted for a problem that no longer exists | Notice *"Los datos cambiaron desde la sugerencia"*, draft paused, *Actualizar borrador* or *Volver al caso*. | D3-E3 |
 | E4 | The draft cannot be generated | System failure | **Low:** it costs time, not trust | After 8 s the base template loads, with *Reintentar*; the director can still send. | D3-E4 |
 | E5 | An adjustment (*Más breve*, *Otra versión*…) replaces the director's changes | Loss of user work | **Medium:** the director rewrites, or sends a text he did not review | *Deshacer último ajuste* in the *Ajustar borrador* menu brings back the previous version (added by the self-audit, 8.5). | D3-IA2 (menu) |
@@ -582,7 +582,7 @@ Findings not applied are kept on purpose, with the reason in the response docume
 
 Full response: [`files/heuristic-evaluation-response.md`](files/heuristic-evaluation-response.md)
 
-**Accessibility.** We applied the accessibility topics covered in the course to the whole product. Contrast was measured on all 53 screens in Figma, and the issues found (light button borders, gray actions in the AI alerts, a low-contrast dash in E1) were fixed before exporting.
+**Accessibility.** We applied the accessibility topics covered in the course to the whole product. Contrast was measured on all 54 screens in Figma, and the issues found (light button borders, gray actions in the AI alerts, a low-contrast dash in E1) were fixed before exporting.
 
 | Need | What CIMA does | Result |
 |---|---|---|

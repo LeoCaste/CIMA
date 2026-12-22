@@ -27,8 +27,8 @@ Every change was proposed first and applied in Figma only after the team approve
 | 5. Navigable prototype | All HD screens | Connect every screen in scope into a prototype that covers the primary flow and both secondary flows. |
 | 6. Visual system | Palette, components, tokens | Define a formal, non-alarming visual system on Material 3 and keep it consistent across all screens. |
 | 7. Review against the Laws of UX | D1, D2, D4, E1, E4–E8, T2, T3, C4, S7 | Evaluate the HD screens against the Laws of UX, propose the changes worth making, and show them on a copy of the screens before deciding. |
-| 8. Corrections after the Milestone 1 review | All HD screens, navigation components, color variables, text styles | Critique the screens against the review (navigation bar out of place, "wireframe with green", text and component contrast), propose fixes with measured contrast, and test them on a copy of the screens before applying them. |
-| 9. Human-AI layer and evaluation (Milestone 2) | D3-IA0–IA4, D3-E1–E4, D6, menu, D1b, D5/D5b, E9, E3b, T1, C1–C5, flows page; heuristic response | Design the screens of the AI feature the team chose (assisted draft), with its error states and the changes from the team's self-audit; process the peer heuristic evaluation and propose corrections for the team to select; review all screens for consistency before exporting. |
+| 8. Corrections after the Milestone 1 review | All HD screens, navigation components, color variables, text styles | Critique the screens against the review (navigation bar out of place, "wireframe with green") and the text and component contrast we deduced from it, propose fixes with measured contrast, and test them on a copy of the screens before applying them. |
+| 9. Human-AI layer and evaluation (Milestone 2) | D3-IA0–IA5, D3-E1–E4, D6, menu, D1b, D5/D5b, E9, E3b, T1, C1–C5, flows page; heuristic response | Design the screens of the AI feature the team chose (assisted draft), with its error states and the changes from the team's self-audit; process the peer heuristic evaluation and propose corrections for the team to select; review all screens for consistency before exporting. |
 
 ---
 
@@ -118,7 +118,7 @@ The review produced a catalog of proposed changes. We applied the accepted ones 
 
 ### 8. Corrections after the Milestone 1 review (all HD screens)
 
-The review said the navigation bar felt out of place, the app looked like a wireframe with green, and text and component contrast had to improve. We asked for a critique of the screens first, measured on the exported images, and tried every change on a copy of the screens before applying it.
+The review said the navigation bar felt out of place and the app looked like a wireframe with green; from both we deduced that text and component contrast had to improve. We asked for a critique of the screens first, measured on the exported images, and tried every change on a copy of the screens before applying it.
 
 **Accepted**
 - **Navigation rebuilt as CIMA components** (bottom bar and side panel), with a filled green indicator on the active item. *Why:* the old indicator had a 1.05:1 contrast, so the current section could not be seen.
@@ -145,6 +145,7 @@ We designed the screens of the AI feature on the director's desktop flow and pro
 - **Wavy underlines and real buttons in the red and amber alerts.** *Why:* the alerts must be told apart from verified facts without relying on color, and each one needs a clear next action.
 - **A permanent *Ajustes de IA* item in the side panel, with a switch to turn automatic drafts off (D3-IA0).** *Why:* the director must be able to work without the AI; the self-audit found no global control (G17).
 - **From the self-audit:** a state for partial evidence (D3-IA4), the list of what the draft uses in D6, and *Deshacer último ajuste*. *Why:* they close the high-priority gaps (G10, G1, G6, G9) that could let a wrong fact or a lost edit reach the student.
+- **A state for *Mantener la frase* (D3-IA5).** It was found missing when checking the prototype for the live demo: the button did not lead anywhere. *Why:* the contract says the director has the last word on the amber alert, so keeping the phrase must be visible and lead to sending.
 - **From the heuristic evaluation:** a weekly calendar in D5, an inbox for the student (E9), *Rechazar* with *Deshacer*, and the evidence tooltip. *Why:* they answered findings that the team considered valid on the current screens.
 - **A consistency review before exporting:** names, dates and slots aligned across screens, broken or missing prototype links fixed, and texts moved to the CIMA styles. *Why:* the storyline is read across screens, and a contacted student could not appear as a new suggestion.
 - **Keyboard triggers in the Figma prototype** to show each AI state on demand. *Why:* the simulated AI can be shown live without building the model.
